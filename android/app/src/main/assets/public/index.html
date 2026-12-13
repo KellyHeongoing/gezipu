@@ -1,0 +1,4001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>格子巫 · 日用品小管家</title>
+<meta name="theme-color" content="#FFF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="格子巫">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --cream:#FFF8F3;
+  --paper:#FFFFFF;
+  --ink:#4A3B36;
+  --ink-2:#6B5B55;
+  --muted:#A99A93;
+  --pink:#FF8FA3;
+  --pink-deep:#FF7E96;
+  --pink-soft:#FFE7EC;
+  --mint:#7FD1C1;
+  --mint-soft:#DFF5EE;
+  --butter:#FFD98E;
+  --butter-soft:#FFF3D9;
+  --lilac:#C6B8FF;
+  --red:#E4746F;
+  --line:#F3E6DE;
+  --shadow:0 6px 18px rgba(199,160,140,.12);
+  /* 分类色（随主题变化） */
+  --cat-makeup-bg:#FFE7EE;   --cat-makeup-bar:#FFAFC7;
+  --cat-skin-bg:#E8F0FF;     --cat-skin-bar:#A9C4FF;
+  --cat-wash-bg:#DFF5EE;     --cat-wash-bar:#8FDFC9;
+  --cat-medicine-bg:#FFF3D9; --cat-medicine-bar:#FFC96B;
+  --cat-other-bg:#F0EAFB;    --cat-other-bar:#C6B8FF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 10% -10%, #FFE9EE 0%, transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, #E7F6F1 0%, transparent 55%),
+    radial-gradient(700px 600px at 50% 110%, #FFF1DD 0%, transparent 60%),
+    #F6EFE9;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+.hidden{display:none !important}
+
+/* ---------- App frame ---------- */
+.app{
+  position:relative;
+  max-width:460px;
+  margin:0 auto;
+  min-height:100vh;
+  background:
+    radial-gradient(240px 180px at 92% 6%, #FFEDF1 0%, transparent 70%),
+    radial-gradient(220px 180px at 0% 30%, #EAF8F4 0%, transparent 70%),
+    var(--cream);
+  overflow-x:hidden;
+  padding-bottom:110px;
+}
+.app::after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(#F0DFD6 0.9px, transparent 0.9px);
+  background-size:16px 16px;
+  opacity:.35;
+  z-index:0;
+}
+.app>*{position:relative;z-index:1}
+@media(min-width:520px){
+  body{padding:0}
+  .app{box-shadow:0 20px 60px rgba(160,120,100,.16);border-radius:0}
+}
+
+/* ---------- Header ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 6px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:44px;height:44px;border-radius:15px;
+  background:linear-gradient(140deg,#FFD3DE,#FFB49E);
+  display:grid;place-items:center;font-size:21px;
+  box-shadow:0 6px 14px rgba(255,150,160,.35);
+  transform:rotate(-5deg);
+}
+.logo span{transform:rotate(5deg)}
+h1.app-title{font-size:20px;margin:0;letter-spacing:1px;font-weight:800}
+.sub{font-size:11px;color:var(--muted);margin:3px 0 0;letter-spacing:.4px}
+
+.icon-btn{
+  width:38px;height:38px;border-radius:14px;background:#fff;
+  border:1.5px solid var(--line);display:grid;place-items:center;font-size:16px;
+  box-shadow:0 4px 10px rgba(199,160,140,.10);
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:10px 16px 0}
+.hero-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#FFFFFF 0%,#FFF5F6 60%,#FFF1F4 100%);
+  border:1px solid #FFE7EA;border-radius:28px;
+  padding:16px 16px 14px;
+  box-shadow:0 12px 28px rgba(255,143,163,.13);
+}
+.hero-card::before{
+  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,#FFDFE6 0%,transparent 70%);
+  right:-45px;top:-55px;
+}
+.hero-card::after{
+  content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,#E4F7F1 0%,transparent 70%);
+  left:-40px;bottom:-60px;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hello{font-size:12.5px;color:#B58E8A;letter-spacing:.5px}
+.hero-title{font-size:17px;font-weight:800;margin:5px 0 0;line-height:1.35}
+.hero-title em{font-style:normal;color:var(--pink-deep)}
+.hero-emoji{font-size:30px;transform:rotate(6deg);filter:drop-shadow(0 4px 6px rgba(200,150,140,.2))}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{
+  background:#fff;border-radius:18px;padding:10px 6px;text-align:center;
+  border:1.5px solid #FBEFE9;transition:.18s;box-shadow:0 3px 10px rgba(199,160,140,.07);
+}
+.stat .n{font-size:20px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.stat .l{font-size:11px;color:var(--muted);margin-top:5px}
+.stat:active{transform:scale(.96)}
+.stat.on{border-color:var(--pink);background:#FFF8F9;box-shadow:0 6px 16px rgba(255,143,163,.22)}
+.stat .n.c-soon{color:#C99333}
+.stat .n.c-bad{color:var(--red)}
+
+.alert-strip{
+  display:flex;gap:9px;align-items:center;
+  background:#FFF8E9;border:1.5px dashed #F3CF8C;border-radius:18px;
+  padding:10px 13px;margin-top:12px;font-size:12.5px;color:#8C6B2E;line-height:1.4;
+}
+.alert-strip b{color:#7A5615}
+.alert-strip .go{margin-left:auto;font-size:11.5px;background:#fff;border-radius:99px;padding:5px 10px;border:1px solid #F0D9AE;color:#8C6B2E;flex:0 0 auto}
+
+/* ---------- Search / chips ---------- */
+.search{position:relative;margin:16px 16px 0}
+.search input{
+  width:100%;padding:13px 40px 13px 40px;border-radius:18px;
+  border:1.5px solid var(--line);background:#fff;font-size:14px;outline:none;
+  box-shadow:0 4px 14px rgba(199,160,140,.08);transition:.18s;
+}
+.search input::placeholder{color:#C4B4AD}
+.search input:focus{border-color:#FFC2CE;box-shadow:0 6px 18px rgba(255,143,163,.18)}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.55}
+.search .clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#F5EAE4;color:#A99A93;font-size:12px;display:none;place-items:center}
+.search .clr.show{display:grid}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:13px 16px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#fff;
+  border:1.5px solid var(--line);font-size:13px;color:var(--ink-2);
+  white-space:nowrap;transition:.18s;box-shadow:0 3px 8px rgba(199,160,140,.06);
+}
+.chip.on{background:linear-gradient(140deg,#FFB4C6,#FF8FA3);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(255,143,163,.32)}
+.chip:active{transform:scale(.95)}
+
+.list-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 8px;font-size:12px;color:var(--muted)}
+.list-head .cnt{letter-spacing:.3px}
+.sort{display:flex;align-items:center;gap:4px;font-size:12px;color:#8A7A73;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 8px 4px 10px}
+.sort select{border:none;background:transparent;font-size:12px;color:#8A7A73;outline:none;padding:2px 0;max-width:96px}
+
+/* ---------- Cards ---------- */
+.cards{padding:0 16px 20px;display:flex;flex-direction:column;gap:11px}
+.card{
+  display:flex;gap:12px;background:var(--paper);border-radius:22px;padding:12px;
+  border:1px solid #FBEFE9;box-shadow:var(--shadow);transition:transform .14s,box-shadow .18s;
+  animation:pop .32s cubic-bezier(.2,1.2,.4,1) both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.card:active{transform:scale(.983);box-shadow:0 2px 8px rgba(199,160,140,.14)}
+.card.is-expired{background:linear-gradient(180deg,#FFFDFD,#FFF7F6);border-color:#FBDAD7}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-foot > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.disc-btn{
+  flex:0 0 auto;font-size:10.5px;padding:4px 9px;border-radius:99px;
+  border:1px solid #F3C9C5;background:#FFF6F5;color:#C25552;font-weight:700;letter-spacing:.2px;
+}
+.disc-btn:active{transform:scale(.95)}
+.thumb{
+  width:56px;height:56px;border-radius:18px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:25px;position:relative;overflow:hidden;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-main{flex:1;min-width:0;padding-top:1px}
+.row1{display:flex;align-items:flex-start;gap:8px}
+.row1 h3{
+  font-size:15px;margin:0;font-weight:650;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px;
+}
+.badge{font-size:10.5px;padding:4px 8px;border-radius:99px;font-weight:700;white-space:nowrap;flex:0 0 auto;letter-spacing:.2px}
+.b-ok{background:var(--mint-soft);color:#37937A}
+.b-soon{background:var(--butter-soft);color:#B4822A}
+.b-bad{background:#FFE6E4;color:#C25552}
+.meta{font-size:11.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta.dot span+span::before{content:" · ";color:#D9CBC4}
+.bar{height:5px;background:#F4EBE6;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#A9E5D0,#6FC9B6);transition:width .4s}
+.bar.mid i{background:linear-gradient(90deg,#FFD9A0,#FFB86B)}
+.bar.low i{background:linear-gradient(90deg,#FFC0B4,#F09080)}
+.bar.out i{background:#E2D7D1}
+
+/* ---------- Empty ---------- */
+.empty{text-align:center;padding:44px 24px 60px;color:var(--muted)}
+.empty .big{font-size:52px;display:block;margin-bottom:14px;filter:grayscale(.15)}
+.empty h4{margin:0 0 8px;font-size:15px;color:var(--ink-2);font-weight:650}
+.empty p{margin:0;font-size:12.5px;line-height:1.7}
+.empty .lnk{margin-top:16px;display:inline-block;padding:10px 18px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:12.5px;color:var(--ink-2);box-shadow:var(--shadow)}
+
+/* ---------- Tabbar ---------- */
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;
+  height:calc(72px + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(255,252,250,.94);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid #F4E7DF;
+  display:flex;align-items:center;justify-content:space-around;
+  z-index:45;
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#B3A39C;width:88px;padding:6px 0;transition:.18s}
+.tab .ti{font-size:19px;line-height:1;filter:grayscale(.55);opacity:.75}
+.tab.on{color:var(--pink-deep);font-weight:700}
+.tab.on .ti{filter:none;opacity:1;transform:translateY(-1px)}
+.fab{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(145deg,#FFB0C3,#FF7E96);
+  color:#fff;font-size:29px;font-weight:300;line-height:1;
+  display:grid;place-items:center;margin-top:-30px;
+  box-shadow:0 10px 22px rgba(255,126,150,.42),0 0 0 5px rgba(255,248,243,.95);
+  transition:transform .15s;
+}
+.fab:active{transform:scale(.92)}
+
+/* ---------- Sheets ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(74,59,54,.34);
+  backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .26s;z-index:50;
+}
+.mask.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:var(--kb,0px);max-width:460px;margin:0 auto;
+  background:var(--cream);border-radius:28px 28px 0 0;
+  transform:translateY(105%);transition:transform .34s cubic-bezier(.3,1.08,.42,1);
+  max-height:calc(92vh - var(--kb,0px));display:flex;flex-direction:column;z-index:60;
+  box-shadow:0 -10px 40px rgba(120,90,80,.18);
+}
+.sheet.show{transform:none}
+.sheet-grip{width:40px;height:4px;border-radius:99px;background:#E9DAD2;margin:9px auto 0;flex:0 0 auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 6px;flex:0 0 auto}
+.sheet-head h2{font-size:17px;margin:0;font-weight:750;letter-spacing:.4px}
+.sheet-head .close{width:30px;height:30px;border-radius:50%;background:#F5EAE4;color:#A2908A;font-size:13px;display:grid;place-items:center}
+.sheet-body{overflow-y:auto;padding:6px 18px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sheet-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom));flex:0 0 auto;background:linear-gradient(180deg,rgba(255,248,243,0),var(--cream) 30%)}
+.primary{
+  width:100%;padding:15px;border-radius:18px;
+  background:linear-gradient(140deg,#FFAEC2,#FF7E96);color:#fff;
+  font-size:15px;font-weight:750;letter-spacing:1px;
+  box-shadow:0 10px 22px rgba(255,126,150,.34);transition:.16s;
+}
+.primary:active{transform:scale(.98);box-shadow:0 4px 12px rgba(255,126,150,.3)}
+.primary.dim{opacity:.55;box-shadow:none}
+.primary.ghost{background:#fff;color:var(--ink-2);border:1.5px solid var(--line);box-shadow:none}
+
+/* ---------- Form ---------- */
+.f-label{font-size:11.5px;color:var(--muted);margin:16px 4px 7px;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center}
+.f-label .tip{font-size:10.5px;color:#C4B4AD;letter-spacing:0}
+.field{
+  width:100%;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);
+  background:#fff;outline:none;font-size:14px;transition:.16s;
+}
+.field:focus{border-color:#FFC2CE;box-shadow:0 0 0 4px rgba(255,194,206,.22)}
+.field::placeholder{color:#C9BAB3}
+textarea.field{resize:none;min-height:66px;line-height:1.55}
+input[type=date].field{min-height:46px;appearance:none;-webkit-appearance:none}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.45}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat{
+  background:#fff;border:1.5px solid var(--line);border-radius:17px;
+  padding:11px 4px 9px;text-align:center;transition:.16s;
+}
+.cat .e{font-size:20px;display:block;line-height:1.1}
+.cat .t{font-size:10.5px;color:var(--ink-2);margin-top:4px;display:block}
+.cat.on{border-color:var(--pink);background:#FFF6F8;box-shadow:0 6px 14px rgba(255,143,163,.18)}
+.cat:active{transform:scale(.95)}
+
+.seg{display:flex;background:#F7EDE7;border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px;border-radius:12px;font-size:13px;color:#8B7A73;transition:.18s}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 3px 9px rgba(180,140,125,.16)}
+
+.mini-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.mini{padding:7px 13px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:12px;color:var(--ink-2)}
+.mini.on{background:#FFEFF2;border-color:#FFC2CE;color:#D9647C;font-weight:650}
+
+.preview{
+  margin-top:10px;background:#F2FBF8;border:1.5px solid #D8EFE7;border-radius:14px;
+  padding:10px 13px;font-size:12px;color:#3E8C77;display:flex;justify-content:space-between;gap:8px;
+}
+.preview.warn{background:#FFF9EC;border-color:#F6E0B6;color:#9A7327}
+.preview.bad{background:#FFF2F1;border-color:#F8D6D3;color:#B85551}
+
+.range-wrap{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--pink);height:26px}
+.range-num{font-size:13px;font-weight:750;color:var(--pink-deep);width:44px;text-align:right}
+
+details.more{margin-top:18px;background:#FFFCFA;border:1.5px solid var(--line);border-radius:18px;padding:0 14px}
+details.more summary{
+  list-style:none;padding:13px 0;font-size:13px;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";color:#C4B4AD;font-size:14px}
+details.more[open] summary::after{content:"－"}
+details.more[open] summary{border-bottom:1px dashed var(--line)}
+.more-body{padding:4px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.photo-box{
+  border:1.5px dashed #E8D5CC;border-radius:16px;background:#fff;
+  height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;color:#BFAFA7;font-size:11.5px;position:relative;overflow:hidden;margin-top:4px;
+}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-box .del{
+  position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;
+  background:rgba(0,0,0,.45);color:#fff;font-size:11px;display:grid;place-items:center;z-index:2;
+}
+.photo-box .ph-ic{font-size:20px;opacity:.7}
+.ph-grid{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+.ph-cell{position:relative;width:84px;height:84px;border-radius:16px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line)}
+.ph-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-cell .del{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:10px;display:grid;place-items:center;border:0;line-height:1}
+.ph-add{width:84px;height:84px;border-radius:16px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);font-size:22px;flex:0 0 auto}
+
+/* ---------- Detail ---------- */
+.d-top{display:flex;gap:14px;align-items:center;padding:4px 2px 0}
+.d-thumb{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:32px;flex:0 0 auto;overflow:hidden}
+.d-thumb img{width:100%;height:100%;object-fit:cover}
+.d-gallery{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.d-gallery img{width:88px;height:88px;object-fit:cover;border-radius:16px;flex:0 0 auto;border:1px solid var(--line)}
+.d-gallery-lbl{font-size:10.5px;color:var(--muted);margin:8px 2px 0}
+.d-top h2{font-size:19px;margin:0 0 6px;font-weight:750;letter-spacing:.3px}
+.d-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:4px 9px;border-radius:99px;background:#F7EDE7;color:#8B7A73}
+.d-days{
+  margin-top:16px;border-radius:22px;padding:16px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#F1FBF7,#E7F7F1);border:1px solid #D8EFE7;
+}
+.d-days .num{font-size:30px;font-weight:800;color:#35907A;line-height:1;letter-spacing:-1px}
+.d-days .num small{font-size:13px;font-weight:600;margin-left:2px}
+.d-days .lbl{font-size:11px;color:#7FA79C;margin-top:5px}
+.d-days .date{font-size:11.5px;color:#5F9A8B;text-align:right;line-height:1.7}
+.d-days.warn{background:linear-gradient(135deg,#FFFBF0,#FFF4DE);border-color:#F6E3BB}
+.d-days.warn .num{color:#C08C2C}.d-days.warn .lbl{color:#B79B60}.d-days.warn .date{color:#B08E45}
+.d-days.bad{background:linear-gradient(135deg,#FFF4F3,#FFEBE9);border-color:#F8D9D5}
+.d-days.bad .num{color:#C25552}.d-days.bad .lbl{color:#C08986}.d-days.bad .date{color:#BF7A76}
+
+.info-card{margin-top:12px;background:#fff;border:1px solid #FBEFE9;border-radius:20px;padding:4px 16px}
+.irow{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed #F4E9E3;font-size:13px}
+.irow:last-child{border-bottom:none}
+.irow .k{color:var(--muted);font-size:12.5px;flex:0 0 auto}
+.irow .v{color:var(--ink-2);text-align:right;word-break:break-word}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.act{padding:13px;border-radius:16px;background:#fff;border:1.5px solid var(--line);font-size:13px;color:var(--ink-2);font-weight:600}
+.act:active{transform:scale(.97)}
+.act.danger{color:#C25552;border-color:#F8DCD9;background:#FFF8F7}
+.act.discard{color:#C25552;border-color:#F8DCD9;background:#FFF8F7;font-weight:700}
+.exp-tip{
+  margin-top:12px;padding:11px 13px;border-radius:14px;
+  background:#FFF4F2;border:1px dashed #F3C9C5;color:#B4554F;font-size:11.5px;line-height:1.6;
+}
+
+/* ---------- Mine ---------- */
+.view{padding:0}
+.sec{padding:0 16px;margin-top:16px}
+.sec-title{font-size:12px;color:var(--muted);margin:0 4px 8px;letter-spacing:.8px}
+.panel{background:#fff;border-radius:22px;border:1px solid #FBEFE9;box-shadow:var(--shadow);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid #F7EEE9;font-size:13.5px}
+.mrow:last-child{border-bottom:none}
+.mrow:active{background:#FFFBF9}
+.mrow .mi{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.mrow .mt{flex:1;color:var(--ink)}
+.mrow .ms{font-size:12px;color:#C4B4AD}
+.mrow .arrow{color:#DCCCC4;font-size:15px}
+
+.dist{padding:14px 16px 16px}
+.dist-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.dist-row:last-child{margin-bottom:0}
+.dist-row .dn{width:58px;font-size:12px;color:var(--ink-2);flex:0 0 auto}
+.dist-bar{flex:1;height:9px;border-radius:99px;background:#F6EDE7;overflow:hidden}
+.dist-bar i{display:block;height:100%;border-radius:99px}
+.dist-row .dd{width:26px;text-align:right;font-size:12px;color:var(--muted);font-weight:650}
+
+.about-card{margin:16px 16px 0;padding:18px;border-radius:22px;background:linear-gradient(150deg,#FFF6F7,#F2FBF8);border:1px solid #FCE7E6;text-align:center}
+.about-card .ae{font-size:28px}
+.about-card h4{margin:8px 0 6px;font-size:14px}
+.about-card p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- Archive ---------- */
+.arc{padding:2px 0 10px}
+.arc-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #F5EAE4;border-radius:18px;padding:11px;margin-bottom:9px}
+.arc-item .ai-th{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:0 0 auto;overflow:hidden}
+.arc-item .ai-th img{width:100%;height:100%;object-fit:cover}
+.arc-item h5{margin:0;font-size:13.5px;font-weight:600}
+.arc-item p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.arc-btns{display:flex;gap:6px;margin-left:auto}
+.arc-btns button{font-size:11.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);background:#fff;white-space:nowrap}
+.arc-btns button.d{color:#C25552;border-color:#F8DCD9}
+.arc-tag{display:inline-block;margin-left:6px;font-size:10px;padding:2px 7px;border-radius:99px;background:#E8F7F1;color:#37937A;font-weight:700;vertical-align:1px}
+.arc-tag.dis{background:#FFF1EF;color:#C25552}
+
+/* ---------- Add menu ---------- */
+.opt-grid{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:15px;text-align:left;transition:.16s;box-shadow:0 3px 10px rgba(199,160,140,.06)}
+.opt:active{transform:scale(.98)}
+.opt .oi{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.opt h4{margin:0;font-size:14.5px;font-weight:700}
+.opt p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- Scan ---------- */
+.hint-line{font-size:11.5px;color:var(--muted);line-height:1.7;margin:4px 2px 12px;background:#FFF6F8;border:1.5px dashed #FBD9E1;border-radius:14px;padding:9px 12px}
+.scan-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scan-ph{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.scan-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.scan-ph .st{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;padding:3px 0;text-align:center;color:#fff;background:rgba(60,45,40,.55)}
+.scan-ph .st.done{background:rgba(75,160,130,.8)}
+.scan-ph .st.fail{background:rgba(200,90,85,.8)}
+.scan-ph .x{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:10px;display:grid;place-items:center;z-index:2}
+.scan-ph .ph-n{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.5);color:#fff;font-size:9.5px;padding:1px 6px;border-radius:9px;z-index:2}
+.sr-ph{position:relative;flex:0 0 auto}
+.sr-phn{position:absolute;left:-2px;bottom:-3px;background:var(--pink);color:#fff;font-size:9px;padding:1px 6px;border-radius:9px;font-weight:700}
+.scan-add{aspect-ratio:1;border-radius:16px;border:1.5px dashed #E8D5CC;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#BFAFA7;font-size:11px}
+.scan-add .si{font-size:20px;opacity:.7}
+.scan-tools{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}
+.scan-state{font-size:11.5px;color:#B58E8A}
+.rescan{font-size:11.5px;color:#D9647C;background:#FFEFF2;border:1.5px solid #FFD3DD;border-radius:99px;padding:6px 12px}
+.rescan:disabled{opacity:.5}
+.scan-res{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px;margin-bottom:10px;animation:pop .3s cubic-bezier(.2,1.2,.4,1) both}
+.sr-top{display:flex;gap:10px;align-items:center}
+.sr-thumb{width:52px;height:52px;border-radius:15px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line)}
+.sr-title{flex:1;min-width:0}
+.sr-title .k{font-size:10.5px;color:#C4B4AD}
+.sr-rm{width:26px;height:26px;border-radius:50%;background:#F5EAE4;color:#A2908A;font-size:11px;display:grid;place-items:center;flex:0 0 auto}
+.sr-cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.sr-cat{font-size:11px;padding:6px 10px;border-radius:99px;background:#F7EDE7;color:#8B7A73;border:1.5px solid transparent}
+.sr-cat.on{background:#FFEFF2;border-color:#FFC2CE;color:#D9647C;font-weight:650}
+.scan-empty{text-align:center;padding:30px 20px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.ai-banner{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFF3E0,#FFE7EE);border:1.5px dashed var(--pink);border-radius:16px;padding:10px 12px;margin:-2px 0 10px;font-size:11.5px;line-height:1.55;color:#9A6A5A}
+.ai-banner button{flex:0 0 auto;background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:750}
+body[data-theme="game"] .ai-banner{background:linear-gradient(135deg,#1A2140,#241A3E);color:#B9C3E8}
+.scan-empty .big{font-size:40px;display:block;margin-bottom:10px}
+
+/* ---------- Import（链接 / 文字导入） ---------- */
+.opt-wide{grid-column:1/-1}
+.imp-text{min-height:116px;font-size:13px;line-height:1.62;padding:12px 13px}
+.imp-bar{display:flex;align-items:center;gap:8px;margin:9px 2px 11px;flex-wrap:wrap}
+.imp-bar button{font-size:11.5px;padding:7px 13px;border-radius:99px;background:#F7EDE7;color:#8B7A73;border:0;font-weight:650}
+.imp-bar button:active{transform:scale(.96)}
+.imp-note{font-size:10.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.45;max-width:62%}
+.imp-go{width:100%;margin-bottom:14px}
+.imp-go:disabled{opacity:.6}
+.imp-empty{text-align:center;padding:26px 20px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.imp-res{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px;margin-bottom:10px;animation:pop .3s cubic-bezier(.2,1.2,.4,1) both}
+.imp-res .ih{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.imp-res .ih .k{font-size:10.5px;color:var(--muted);font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-res .ih .rm{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#F7EDE7;color:#A08E86;font-size:10px}
+.imp-res .src{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#9C86C9;margin-top:8px;word-break:break-all;line-height:1.5}
+.imp-res .src a{color:#9C86C9;text-decoration:underline}
+.imp-res .warn{font-size:10.5px;color:#C08B4E;background:#FFF6E6;border-radius:10px;padding:6px 9px;margin-top:8px;line-height:1.5}
+.imp-res .sr-cats{margin-top:9px}
+.imp-res .date-row{display:flex;gap:8px;align-items:center;margin-top:9px}
+.imp-res .date-row .lb{font-size:11px;color:#C4B4AD;flex:0 0 auto}
+.imp-res .date-row .field{flex:1;padding:9px 12px}
+.sr-tools{display:flex;gap:6px;margin-top:9px}
+.sr-tools button{font-size:10.5px;padding:5px 11px;border-radius:999px;background:var(--pink-soft);color:var(--ink-2);border:1px solid var(--line)}
+.sr-raw{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--muted);background:var(--pink-soft);border-radius:10px;padding:8px 10px;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow:auto;font-family:inherit}
+.ai-badge{display:inline-block;font-size:9px;padding:1.5px 7px;border-radius:999px;background:#E3F0FF;color:#4E7CC2;margin-left:6px;vertical-align:1px}
+body[data-theme="game"] .ai-badge{background:#12224A;color:#7FB4FF}
+.ai-key-row{display:flex;gap:8px;padding:11px 14px 2px;align-items:center}
+.ai-key-row .field{flex:1;min-width:0}
+.ai-key-row button{flex:0 0 auto;font-size:12px;padding:9px 16px;border-radius:12px;background:var(--pink);color:#fff}
+.ai-note{font-size:10.5px;color:var(--muted);padding:7px 16px 12px;margin:0;line-height:1.6}
+
+/* ---------- Dialog & toast ---------- */
+.dlg-mask{position:fixed;inset:0;background:rgba(74,59,54,.36);backdrop-filter:blur(2px);z-index:80;display:grid;place-items:center;padding:26px;opacity:0;pointer-events:none;transition:.2s}
+.dlg-mask.show{opacity:1;pointer-events:auto}
+.dlg{background:#FFFBF8;border-radius:24px;padding:20px 18px 14px;width:100%;max-width:320px;box-shadow:0 20px 50px rgba(90,60,50,.28);transform:scale(.95);transition:.22s}
+.dlg-mask.show .dlg{transform:none}
+/* ---------- 自定义日期选择器 ---------- */
+.dp-mask{position:fixed;inset:0;background:rgba(74,59,54,.36);backdrop-filter:blur(2px);z-index:90;display:grid;place-items:center;padding:26px;opacity:0;pointer-events:none;transition:.2s}
+.dp-mask.show{opacity:1;pointer-events:auto}
+.dp-card{background:var(--paper);border-radius:24px;padding:16px 16px 12px;width:100%;max-width:320px;box-shadow:0 20px 50px rgba(90,60,50,.28);transform:scale(.95);transition:.22s}
+.dp-mask.show .dp-card{transform:none}
+.dp-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.dp-link{background:none;border:0;color:var(--pink-deep);font-size:12.5px;padding:4px 6px}
+.dp-ym{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--ink)}
+.dp-sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:7px 26px 7px 12px;font-size:14px;font-weight:700;color:var(--ink);font-family:inherit}
+.dp-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-grid button{aspect-ratio:1;border:0;border-radius:12px;background:none;font-size:13px;color:var(--ink);font-family:inherit}
+.dp-grid button:disabled{color:transparent}
+.dp-grid button.dim{color:var(--muted);opacity:.55}
+.dp-grid button.sel{background:var(--pink);color:#fff;font-weight:750}
+.dp-grid button.today{box-shadow:inset 0 0 0 1.5px var(--pink)}
+.dp-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.dp-ok{background:var(--pink);color:#fff;border:0;border-radius:14px;padding:9px 22px;font-size:13.5px;font-weight:750}
+.cat-new{border-style:dashed !important;background:transparent !important;color:var(--muted)}
+.cat-emoji{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.cat-emoji button{width:34px;height:34px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font-size:16px;line-height:1}
+.cat-emoji button.on{border-color:var(--pink);background:var(--pink-soft)}
+.cat-list{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px;min-height:20px}
+.cat-list .ci{display:flex;align-items:center;gap:4px;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 9px;font-size:11.5px;color:var(--ink)}
+.cat-list .ci button{border:0;background:none;color:var(--muted);font-size:11px;padding:0 4px}
+.dlg h3{margin:0 0 8px;font-size:15.5px;text-align:center}
+.dlg p{margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
+.dlg .dlg-btns{display:flex;flex-direction:column;gap:8px}
+.dlg .dlg-btns button{padding:12px;border-radius:14px;font-size:13.5px;font-weight:650;background:#F7EDE7;color:var(--ink-2)}
+.dlg .dlg-btns button.p{background:linear-gradient(140deg,#FFAEC2,#FF7E96);color:#fff;box-shadow:0 8px 18px rgba(255,126,150,.3)}
+.dlg .dlg-btns button.danger{background:#FFF0EF;color:#C25552}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(74,59,54,.94);color:#fff;font-size:12.5px;padding:11px 18px;border-radius:99px;
+  opacity:0;pointer-events:none;transition:.26s;z-index:90;max-width:86vw;text-align:center;line-height:1.45;
+  box-shadow:0 10px 24px rgba(60,40,35,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* =========================================================
+   主题系统：jelly 果冻可爱(默认) / kstyle 白色韩系 / game 电玩霓虹
+   ========================================================= */
+
+/* ---------- ① 白色韩系 ---------- */
+body[data-theme="kstyle"]{
+  --cream:#FFFFFF; --paper:#FFFFFF;
+  --ink:#33302C; --ink-2:#6E6660; --muted:#B3AAA1;
+  --line:#F0EBE5; --pink:#C99C8C; --pink-deep:#B0806E; --pink-soft:#F7EFEB;
+  --mint-soft:#EEF2EC; --butter-soft:#F7F0E3;
+  --shadow:0 6px 20px rgba(90,70,60,.06);
+  --cat-makeup-bg:#F9EFEA; --cat-makeup-bar:#D8AC9C;
+  --cat-skin-bg:#EEF1F5;   --cat-skin-bar:#A9BCD4;
+  --cat-wash-bg:#EDF3EF;   --cat-wash-bar:#9CC4AE;
+  --cat-medicine-bg:#F7F0E2; --cat-medicine-bar:#D9BC85;
+  --cat-other-bg:#F1EEF6;  --cat-other-bar:#B9AED2;
+}
+body[data-theme="kstyle"],
+body[data-theme="kstyle"] .app{
+  background:
+    radial-gradient(240px 180px at 92% 6%, #FBF6F3 0%, transparent 70%),
+    radial-gradient(220px 180px at 0% 30%, #F1F5F1 0%, transparent 70%),
+    #FFFFFF;
+}
+body[data-theme="kstyle"] .app::after{ background-image:radial-gradient(#F0EAE4 0.9px, transparent 0.9px); opacity:.3 }
+body[data-theme="kstyle"] .logo{ background:linear-gradient(140deg,#F0DCD1,#DDB2A0); box-shadow:0 6px 14px rgba(190,140,115,.25) }
+body[data-theme="kstyle"] .icon-btn{ background:#fff }
+body[data-theme="kstyle"] .hero-card{ background:linear-gradient(155deg,#FFFFFF 0%,#FBF7F4 100%); border-color:#F3ECE7; box-shadow:0 10px 26px rgba(90,70,60,.07) }
+body[data-theme="kstyle"] .hero-card::before{ background:radial-gradient(circle,#F8EDE7 0%,transparent 70%) }
+body[data-theme="kstyle"] .hero-card::after{ background:radial-gradient(circle,#EEF3EE 0%,transparent 70%) }
+body[data-theme="kstyle"] .hello{ color:#C4B2A8 }
+body[data-theme="kstyle"] .stat{ border-color:#F3ECE7; box-shadow:0 3px 8px rgba(90,70,60,.04) }
+body[data-theme="kstyle"] .stat.on{ border-color:#C99C8C; background:#FBF6F3; box-shadow:0 6px 14px rgba(190,140,115,.14) }
+body[data-theme="kstyle"] .stat .n.c-soon{ color:#A8823E }
+body[data-theme="kstyle"] .stat .n.c-bad{ color:#C0776E }
+body[data-theme="kstyle"] .alert-strip{ background:#FAF5EA; border-color:#E5D7B8; color:#8C7443 }
+body[data-theme="kstyle"] .alert-strip b{ color:#6E5A2C }
+body[data-theme="kstyle"] .alert-strip .go{ color:#8C7443; border-color:#E5D7B8 }
+body[data-theme="kstyle"] .search input{ background:#fff; box-shadow:0 4px 12px rgba(90,70,60,.05) }
+body[data-theme="kstyle"] .search input:focus{ border-color:#DDB2A0; box-shadow:0 6px 16px rgba(190,140,115,.12) }
+body[data-theme="kstyle"] .search .clr{ background:#F2EBE5 }
+body[data-theme="kstyle"] .chip{ color:#6E6660; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .chip.on{ background:linear-gradient(140deg,#E7C9BC,#C99C8C); box-shadow:0 7px 14px rgba(190,140,115,.22) }
+body[data-theme="kstyle"] .sort{ background:#fff; border-color:#F0EBE5; color:#8A7F76 }
+body[data-theme="kstyle"] .sort select{ color:#8A7F76 }
+body[data-theme="kstyle"] .card{ border-color:#F3ECE7 }
+body[data-theme="kstyle"] .card.is-expired{ background:linear-gradient(180deg,#FFFDFD,#FCF4F1); border-color:#F0DAD3 }
+body[data-theme="kstyle"] .b-ok{ background:#EEF2EC; color:#5B8A6E }
+body[data-theme="kstyle"] .b-soon{ background:#F7F0E3; color:#A8823E }
+body[data-theme="kstyle"] .b-bad{ background:#FAEDEB; color:#C0776E }
+body[data-theme="kstyle"] .bar{ background:#F3EDE7 }
+body[data-theme="kstyle"] .bar i{ background:linear-gradient(90deg,#CDBBA8,#B99C86) }
+body[data-theme="kstyle"] .bar.mid i{ background:linear-gradient(90deg,#E3C6A8,#D2A87E) }
+body[data-theme="kstyle"] .bar.low i{ background:linear-gradient(90deg,#D9A99C,#C78B7C) }
+body[data-theme="kstyle"] .bar.out i{ background:#E4DDD6 }
+body[data-theme="kstyle"] .empty .lnk{ background:#fff }
+body[data-theme="kstyle"] .tabbar{ background:rgba(255,255,255,.95); border-top-color:#F0EBE5 }
+body[data-theme="kstyle"] .tab{ color:#C0B6AD }
+body[data-theme="kstyle"] .tab.on{ color:#B0806E }
+body[data-theme="kstyle"] .fab{ background:linear-gradient(145deg,#E7C9BC,#C98F7C); box-shadow:0 10px 20px rgba(190,130,105,.35),0 0 0 5px rgba(255,255,255,.95) }
+body[data-theme="kstyle"] .sheet{ background:#FFFFFF }
+body[data-theme="kstyle"] .sheet-grip{ background:#EBE4DE }
+body[data-theme="kstyle"] .sheet-head .close{ background:#F2EBE5; color:#A99C92 }
+body[data-theme="kstyle"] .sheet-foot{ background:linear-gradient(180deg,rgba(255,255,255,0),#FFFFFF 30%) }
+body[data-theme="kstyle"] .primary{ background:linear-gradient(140deg,#E7C9BC,#C98F7C); box-shadow:0 10px 20px rgba(190,130,105,.25) }
+body[data-theme="kstyle"] .primary.ghost{ background:#fff }
+body[data-theme="kstyle"] .field{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .field:focus{ border-color:#DDB2A0; box-shadow:0 0 0 4px rgba(221,178,160,.18) }
+body[data-theme="kstyle"] .cat{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .cat.on{ border-color:#C99C8C; background:#FBF4F0; box-shadow:0 6px 12px rgba(190,140,115,.12) }
+body[data-theme="kstyle"] .seg{ background:#F4EEEA }
+body[data-theme="kstyle"] .seg button{ color:#9A8D84 }
+body[data-theme="kstyle"] .seg button.on{ background:#fff; color:#33302C }
+body[data-theme="kstyle"] .mini{ background:#fff; border-color:#F0EBE5; color:#6E6660 }
+body[data-theme="kstyle"] .mini.on{ background:#F9F0EC; border-color:#E7C9BC; color:#B0806E }
+body[data-theme="kstyle"] .preview{ background:#F3F7F2; border-color:#DCE6DA; color:#5B8A6E }
+body[data-theme="kstyle"] .preview.warn{ background:#FAF4E8; border-color:#E8DCC2; color:#A8823E }
+body[data-theme="kstyle"] .preview.bad{ background:#FBF0EE; border-color:#F0D5D1; color:#C0776E }
+body[data-theme="kstyle"] details.more{ background:#FFFEFD; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .photo-box{ border-color:#E8DED6; background:#fff }
+body[data-theme="kstyle"] .d-days{ background:linear-gradient(135deg,#F6F8F4,#EDF3EC); border-color:#E0EADF }
+body[data-theme="kstyle"] .d-days .num{ color:#5B8A6E } body[data-theme="kstyle"] .d-days .lbl{ color:#93AC9B } body[data-theme="kstyle"] .d-days .date{ color:#7BA08A }
+body[data-theme="kstyle"] .d-days.warn{ background:linear-gradient(135deg,#FBF6EC,#F6EDD9); border-color:#E9DCBB }
+body[data-theme="kstyle"] .d-days.warn .num{ color:#A8823E } body[data-theme="kstyle"] .d-days.warn .lbl{ color:#BCA87D } body[data-theme="kstyle"] .d-days.warn .date{ color:#B29863 }
+body[data-theme="kstyle"] .d-days.bad{ background:linear-gradient(135deg,#FCF2F0,#F9E7E4); border-color:#F0D5D1 }
+body[data-theme="kstyle"] .d-days.bad .num{ color:#C0776E } body[data-theme="kstyle"] .d-days.bad .lbl{ color:#C99A94 } body[data-theme="kstyle"] .d-days.bad .date{ color:#BC8B84 }
+body[data-theme="kstyle"] .info-card{ background:#fff; border-color:#F3ECE7 }
+body[data-theme="kstyle"] .irow{ border-bottom-color:#F3ECE7 }
+body[data-theme="kstyle"] .tag{ background:#F4EEEA; color:#8A7F76 }
+body[data-theme="kstyle"] .act{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .act.danger{ color:#C0776E; border-color:#F0D5D1; background:#FDFAF9 }
+body[data-theme="kstyle"] .panel{ background:#fff; border-color:#F3ECE7 }
+body[data-theme="kstyle"] .mrow{ border-bottom-color:#F5EFEA }
+body[data-theme="kstyle"] .mrow:active{ background:#FBF7F4 }
+body[data-theme="kstyle"] .mrow .ms{ color:#C0B6AD }
+body[data-theme="kstyle"] .dist-bar{ background:#F3EDE7 }
+body[data-theme="kstyle"] .about-card{ background:linear-gradient(150deg,#FBF6F3,#F1F5F1); border-color:#F3ECE7 }
+body[data-theme="kstyle"] .arc-item{ background:#fff; border-color:#F3ECE7 }
+body[data-theme="kstyle"] .arc-btns button{ background:#fff; border-color:#F0EBE5; color:#6E6660 }
+body[data-theme="kstyle"] .arc-btns button.d{ color:#C0776E; border-color:#F0D5D1 }
+body[data-theme="kstyle"] .dlg{ background:#FFFFFF }
+body[data-theme="kstyle"] .dlg-btns button{ background:#F4EEEA; color:#6E6660 }
+body[data-theme="kstyle"] .dlg-btns button.p{ background:linear-gradient(140deg,#E7C9BC,#C98F7C); color:#fff }
+body[data-theme="kstyle"] .dlg-btns button.danger{ background:#FAEDEB; color:#C0776E }
+body[data-theme="kstyle"] .opt{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .hint-line{ background:#FBF7F4; border-color:#EBDDD4 }
+body[data-theme="kstyle"] .scan-ph{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .scan-add{ background:#fff; border-color:#E8DED6; color:#C0B6AD }
+body[data-theme="kstyle"] .scan-res{ background:#fff; border-color:#F0EBE5 }
+body[data-theme="kstyle"] .rescan{ background:#F9F0EC; border-color:#E7C9BC; color:#B0806E }
+body[data-theme="kstyle"] .scan-state{ color:#C4B2A8 }
+body[data-theme="kstyle"] .sr-cat{ background:#F4EEEA; color:#8A7F76 }
+body[data-theme="kstyle"] .sr-cat.on{ background:#F9F0EC; border-color:#E7C9BC; color:#B0806E }
+body[data-theme="kstyle"] .sr-title .k{ color:#C0B6AD }
+
+/* ---------- ③ 电玩霓虹 ---------- */
+body[data-theme="game"]{
+  --cream:#0D1224; --paper:#151B31;
+  --ink:#EAF2FF; --ink-2:#C0CDF2; --muted:#63719C;
+  --line:#26304F; --pink:#00E5FF; --pink-deep:#6FF9FF; --pink-soft:rgba(0,229,255,.12);
+  --mint-soft:rgba(0,255,163,.12); --butter-soft:rgba(255,214,10,.14);
+  --shadow:0 6px 18px rgba(0,0,0,.4);
+  --cat-makeup-bg:rgba(255,61,154,.14); --cat-makeup-bar:#FF3D9A;
+  --cat-skin-bg:rgba(0,229,255,.13);   --cat-skin-bar:#00E5FF;
+  --cat-wash-bg:rgba(0,255,163,.11);   --cat-wash-bar:#00FFA3;
+  --cat-medicine-bg:rgba(255,214,10,.13); --cat-medicine-bar:#FFD60A;
+  --cat-other-bg:rgba(124,77,255,.2);  --cat-other-bar:#A78BFF;
+}
+body[data-theme="game"]{
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(0,229,255,.07) 0%, transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, rgba(124,77,255,.08) 0%, transparent 55%),
+    #05070F;
+}
+body[data-theme="game"] .app{
+  background:
+    radial-gradient(240px 180px at 92% 6%, rgba(0,229,255,.06) 0%, transparent 70%),
+    radial-gradient(220px 180px at 0% 30%, rgba(124,77,255,.07) 0%, transparent 70%),
+    #0D1224;
+}
+body[data-theme="game"] .app::after{ background-image:radial-gradient(rgba(120,150,255,.10) 0.9px, transparent 0.9px); opacity:.5 }
+body[data-theme="game"] .logo{ background:linear-gradient(140deg,#00E5FF,#7C4DFF); box-shadow:0 6px 16px rgba(0,229,255,.35) }
+body[data-theme="kstyle"] .logo span, body[data-theme="game"] .logo span{ text-shadow:0 1px 2px rgba(0,0,0,.15) }
+body[data-theme="game"] .icon-btn{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .hero-card{ background:linear-gradient(155deg,#141A30 0%,#101527 100%); border-color:#24305A; box-shadow:0 12px 28px rgba(0,0,0,.45),inset 0 0 30px rgba(0,229,255,.03) }
+body[data-theme="game"] .hero-card::before{ background:radial-gradient(circle,rgba(0,229,255,.12) 0%,transparent 70%) }
+body[data-theme="game"] .hero-card::after{ background:radial-gradient(circle,rgba(124,77,255,.14) 0%,transparent 70%) }
+body[data-theme="game"] .hello{ color:#7E8BB8 }
+body[data-theme="game"] .stat{ background:#151B31; border-color:#26304F; box-shadow:none }
+body[data-theme="game"] .stat.on{ border-color:#00E5FF; background:rgba(0,229,255,.08); box-shadow:0 0 14px rgba(0,229,255,.18) }
+body[data-theme="game"] .stat .n.c-soon{ color:#FFD60A }
+body[data-theme="game"] .stat .n.c-bad{ color:#FF7A93 }
+body[data-theme="game"] .alert-strip{ background:rgba(255,214,10,.07); border-color:rgba(255,214,10,.35); color:#E5C555 }
+body[data-theme="game"] .alert-strip b{ color:#FFD60A }
+body[data-theme="game"] .alert-strip .go{ background:#1A2140; border-color:rgba(255,214,10,.35); color:#E5C555 }
+body[data-theme="game"] .search input{ background:#101627; border-color:#26304F; color:#EAF2FF; box-shadow:none }
+body[data-theme="game"] .search input::placeholder{ color:#4A5680 }
+body[data-theme="game"] .search input:focus{ border-color:#00E5FF; box-shadow:0 0 0 4px rgba(0,229,255,.14) }
+body[data-theme="game"] .search .ic{ opacity:.5 }
+body[data-theme="game"] .search .clr{ background:#222B47; color:#8FA0CC }
+body[data-theme="game"] .chip{ background:#151B31; border-color:#26304F; color:#B8C4E8 }
+body[data-theme="game"] .chip.on{ background:linear-gradient(140deg,#00E5FF,#7C4DFF); color:#fff; box-shadow:0 7px 16px rgba(0,229,255,.3) }
+body[data-theme="game"] .sort{ background:#151B31; border-color:#26304F; color:#8FA0CC }
+body[data-theme="game"] .sort select{ color:#8FA0CC }
+body[data-theme="game"] .list-head .cnt{ color:#63719C }
+body[data-theme="game"] .card{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .card.is-expired{ background:linear-gradient(180deg,#1A1426,#171322); border-color:#4A2A46 }
+body[data-theme="game"] .b-ok{ background:rgba(0,255,163,.12); color:#00FFA3 }
+body[data-theme="game"] .b-soon{ background:rgba(255,214,10,.14); color:#FFD60A }
+body[data-theme="game"] .b-bad{ background:rgba(255,77,109,.16); color:#FF7A93 }
+body[data-theme="game"] .bar{ background:#222B47 }
+body[data-theme="game"] .bar i{ background:linear-gradient(90deg,#00E5FF,#00FFA3) }
+body[data-theme="game"] .bar.mid i{ background:linear-gradient(90deg,#FFD60A,#FF9F0A) }
+body[data-theme="game"] .bar.low i{ background:linear-gradient(90deg,#FF4D6D,#FF2D55) }
+body[data-theme="game"] .bar.out i{ background:#2A3354 }
+body[data-theme="game"] .empty h4{ color:#C0CDF2 }
+body[data-theme="game"] .empty .lnk{ background:#151B31; border-color:#26304F; color:#B8C4E8 }
+body[data-theme="game"] .tabbar{ background:rgba(10,14,28,.92); border-top-color:#1E2745 }
+body[data-theme="game"] .tab{ color:#5E6C93 }
+body[data-theme="game"] .tab.on{ color:#6FF9FF }
+body[data-theme="game"] .fab{ background:linear-gradient(145deg,#00E5FF,#7C4DFF); box-shadow:0 10px 24px rgba(0,229,255,.4),0 0 0 5px rgba(10,14,28,.95) }
+body[data-theme="game"] .sheet{ background:#0F1428; box-shadow:0 -10px 40px rgba(0,0,0,.6) }
+body[data-theme="game"] .sheet-grip{ background:#2A3560 }
+body[data-theme="game"] .sheet-head .close{ background:#222B47; color:#8FA0CC }
+body[data-theme="game"] .sheet-foot{ background:linear-gradient(180deg,rgba(15,20,40,0),#0F1428 30%) }
+body[data-theme="game"] .primary{ background:linear-gradient(140deg,#00E5FF,#7C4DFF); box-shadow:0 10px 24px rgba(0,229,255,.3) }
+body[data-theme="game"] .primary.ghost{ background:#151B31; color:#B8C4E8; border-color:#26304F }
+body[data-theme="game"] .field{ background:#101627; border-color:#26304F; color:#EAF2FF }
+body[data-theme="game"] .field::placeholder{ color:#4A5680 }
+body[data-theme="game"] .field:focus{ border-color:#00E5FF; box-shadow:0 0 0 4px rgba(0,229,255,.15) }
+body[data-theme="game"] .cat{ background:#101627; border-color:#26304F }
+body[data-theme="game"] .cat .t{ color:#B8C4E8 }
+body[data-theme="game"] .cat.on{ border-color:#00E5FF; background:rgba(0,229,255,.08); box-shadow:0 6px 14px rgba(0,229,255,.15) }
+body[data-theme="game"] .seg{ background:#1A2140 }
+body[data-theme="game"] .seg button{ color:#8FA0CC }
+body[data-theme="game"] .seg button.on{ background:#26304F; color:#EAF2FF; box-shadow:0 3px 9px rgba(0,0,0,.3) }
+body[data-theme="game"] .mini{ background:#101627; border-color:#26304F; color:#B8C4E8 }
+body[data-theme="game"] .mini.on{ background:rgba(0,229,255,.12); border-color:rgba(0,229,255,.4); color:#6FF9FF }
+body[data-theme="game"] .preview{ background:rgba(0,255,163,.07); border-color:rgba(0,255,163,.3); color:#00FFA3 }
+body[data-theme="game"] .preview.warn{ background:rgba(255,214,10,.07); border-color:rgba(255,214,10,.35); color:#FFD60A }
+body[data-theme="game"] .preview.bad{ background:rgba(255,77,109,.08); border-color:rgba(255,77,109,.35); color:#FF7A93 }
+body[data-theme="game"] details.more{ background:#101627; border-color:#26304F }
+body[data-theme="game"] details.more summary{ color:#C0CDF2 }
+body[data-theme="game"] details.more summary::after{ color:#4A5680 }
+body[data-theme="game"] .photo-box{ border-color:#2A3560; background:#101627; color:#4A5680 }
+body[data-theme="game"] .range-num{ color:#6FF9FF }
+body[data-theme="game"] .d-days{ background:linear-gradient(135deg,rgba(0,255,163,.07),rgba(0,255,163,.04)); border-color:rgba(0,255,163,.25) }
+body[data-theme="game"] .d-days .num{ color:#00FFA3 } body[data-theme="game"] .d-days .lbl{ color:#5FA98C } body[data-theme="game"] .d-days .date{ color:#58C9A5 }
+body[data-theme="game"] .d-days.warn{ background:linear-gradient(135deg,rgba(255,214,10,.07),rgba(255,214,10,.04)); border-color:rgba(255,214,10,.35) }
+body[data-theme="game"] .d-days.warn .num{ color:#FFD60A } body[data-theme="game"] .d-days.warn .lbl{ color:#B79B3F } body[data-theme="game"] .d-days.warn .date{ color:#D8B84A }
+body[data-theme="game"] .d-days.bad{ background:linear-gradient(135deg,rgba(255,77,109,.09),rgba(255,77,109,.05)); border-color:rgba(255,77,109,.35) }
+body[data-theme="game"] .d-days.bad .num{ color:#FF7A93 } body[data-theme="game"] .d-days.bad .lbl{ color:#C76B7F } body[data-theme="game"] .d-days.bad .date{ color:#E08598 }
+body[data-theme="game"] .info-card{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .irow{ border-bottom-color:#222B47 }
+body[data-theme="game"] .tag{ background:#222B47; color:#9FACD6 }
+body[data-theme="game"] .act{ background:#151B31; border-color:#26304F; color:#C0CDF2 }
+body[data-theme="game"] .act.danger{ color:#FF7A93; border-color:rgba(255,77,109,.35); background:rgba(255,77,109,.08) }
+body[data-theme="game"] .act.discard{ color:#FF7A93; border-color:rgba(255,77,109,.35); background:rgba(255,77,109,.08) }
+body[data-theme="game"] .disc-btn{ background:rgba(255,77,109,.1); border-color:rgba(255,77,109,.4); color:#FF7A93 }
+body[data-theme="game"] .exp-tip{ background:rgba(255,77,109,.08); border-color:rgba(255,77,109,.4); color:#FF9CAB }
+body[data-theme="game"] .arc-tag{ background:rgba(0,255,163,.12); color:#00FFA3 }
+body[data-theme="game"] .arc-tag.dis{ background:rgba(255,77,109,.14); color:#FF7A93 }
+body[data-theme="game"] .panel{ background:#151B31; border-color:#233056 }
+body[data-theme="game"] .mrow{ border-bottom-color:#222B47 }
+body[data-theme="game"] .mrow:active{ background:rgba(0,229,255,.04) }
+body[data-theme="game"] .mrow .ms{ color:#4A5680 }
+body[data-theme="game"] .mrow .arrow{ color:#3A4570 }
+body[data-theme="game"] .dist-bar{ background:#222B47 }
+body[data-theme="game"] .dist-row .dd{ color:#8FA0CC }
+body[data-theme="game"] .about-card{ background:linear-gradient(150deg,#141A30,#101527); border-color:#24305A }
+body[data-theme="game"] .about-card p{ color:#63719C }
+body[data-theme="game"] .arc-item{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .arc-btns button{ background:#101627; border-color:#26304F; color:#B8C4E8 }
+body[data-theme="game"] .arc-btns button.d{ color:#FF7A93; border-color:rgba(255,77,109,.35) }
+body[data-theme="game"] .dlg{ background:#141A30 }
+body[data-theme="game"] .dlg-btns button{ background:#222B47; color:#C0CDF2 }
+body[data-theme="game"] .dlg-btns button.p{ background:linear-gradient(140deg,#00E5FF,#7C4DFF); color:#fff }
+body[data-theme="game"] .dlg-btns button.danger{ background:rgba(255,77,109,.14); color:#FF7A93 }
+body[data-theme="game"] .opt{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .opt h4{ color:#EAF2FF }
+body[data-theme="game"] .hint-line{ background:rgba(0,229,255,.05); border-color:rgba(0,229,255,.2); color:#8FA0CC }
+body[data-theme="game"] .hint-line b{ color:#6FF9FF }
+body[data-theme="game"] .scan-ph{ background:#101627; border-color:#26304F }
+body[data-theme="game"] .scan-add{ background:#101627; border-color:#2A3560; color:#63719C }
+body[data-theme="game"] .scan-res{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .rescan{ background:rgba(0,229,255,.1); border-color:rgba(0,229,255,.35); color:#6FF9FF }
+body[data-theme="game"] .scan-state{ color:#7E8BB8 }
+body[data-theme="game"] .sr-cat{ background:#222B47; color:#9FACD6 }
+body[data-theme="game"] .sr-cat.on{ background:rgba(0,229,255,.12); border-color:rgba(0,229,255,.4); color:#6FF9FF }
+body[data-theme="game"] .sr-title .k{ color:#4A5680 }
+body[data-theme="game"] .meta.dot span+span::before{ color:#3A4570 }
+body[data-theme="game"] .imp-res{ background:#151B31; border-color:#26304F }
+body[data-theme="game"] .imp-bar button{ background:#222B47; color:#9FACD6 }
+body[data-theme="game"] .imp-res .ih .rm{ background:#222B47; color:#9FACD6 }
+body[data-theme="game"] .imp-res .src,
+body[data-theme="game"] .imp-res .src a{ color:#9C86C9 }
+body[data-theme="game"] .imp-res .warn{ background:#2A2416; color:#E0B96A }
+body[data-theme="game"] .imp-empty{ color:#5B678F }
+body[data-theme="kstyle"] .imp-bar button{ background:#F4EEEA; color:#8A7F76 }
+body[data-theme="kstyle"] .imp-res{ border-color:#F0EBE5 }
+
+/* ---------- 主题切换器 ---------- */
+.th-sw{ display:flex; gap:3px; flex:0 0 auto }
+.th-sw i{ width:13px; height:13px; border-radius:50%; display:block }
+.th-sw i+i{ margin-left:-4px }
+.mrow .ck{ color:var(--pink-deep); font-weight:800; font-size:15px }
+</style>
+</head>
+<body>
+<script>try{var _t=localStorage.getItem('gezipu.theme');if(_t)document.body.dataset.theme=_t}catch(e){}</script>
+
+<div class="app">
+  <!-- ========== HOME ========== -->
+  <section id="viewHome">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><span>🔮</span></div>
+        <div>
+          <h1 class="app-title">格子巫</h1>
+          <p class="sub">小巫帮你记住每件宝贝 ✧</p>
+        </div>
+      </div>
+      <button class="icon-btn" data-act="go-mine">⚙️</button>
+    </header>
+
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hello" id="greet">下午好呀</div>
+            <div class="hero-title" id="heroTitle">今天也有 <em>0</em> 件宝贝在守护你</div>
+          </div>
+          <div class="hero-emoji">🫧</div>
+        </div>
+        <div class="stats">
+          <button class="stat" data-status="all"><div class="n" id="sAll">0</div><div class="l">在用</div></button>
+          <button class="stat" data-status="soon"><div class="n c-soon" id="sSoon">0</div><div class="l">快到期</div></button>
+          <button class="stat" data-status="expired"><div class="n c-bad" id="sBad">0</div><div class="l">已过期</div></button>
+        </div>
+      </div>
+      <div class="alert-strip hidden" id="alertStrip">
+        <span>⏰</span>
+        <div><b id="alertText">—</b></div>
+        <button class="go" data-status="soon">去看看</button>
+      </div>
+    </div>
+
+    <div class="search">
+      <span class="ic">🔍</span>
+      <input id="q" type="search" placeholder="搜名字、品牌、位置…" autocomplete="off">
+      <button class="clr" id="qClear">✕</button>
+    </div>
+
+    <div class="chips" id="catChips"></div>
+
+    <div class="list-head">
+      <span class="cnt" id="listCount">共 0 件</span>
+      <label class="sort">
+        <span>⇅</span>
+        <select id="sortSel">
+          <option value="expiry">快到期优先</option>
+          <option value="new">最近添加</option>
+          <option value="low">余量最少</option>
+          <option value="cat">按分类</option>
+          <option value="name">按名称</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="cards" id="cardList"></div>
+  </section>
+
+  <!-- ========== MINE ========== -->
+  <section id="viewMine" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" style="background:linear-gradient(140deg,#C9EDE3,#A9E0D2)"><span>🌿</span></div>
+        <div>
+          <h1 class="app-title">我的小格子</h1>
+          <p class="sub">数据只存在这台手机上</p>
+        </div>
+      </div>
+      <button class="icon-btn" data-act="go-home">🏠</button>
+    </header>
+
+    <div class="sec">
+      <p class="sec-title">界面风格</p>
+      <div class="panel" id="themePanel">
+        <button class="mrow" data-theme-pick="kstyle">
+          <span class="th-sw"><i style="background:#FFFFFF"></i><i style="background:#C99C8C"></i><i style="background:#33302C"></i></span>
+          <span class="mt">白色韩系</span>
+          <span class="ck" data-ck="kstyle"></span>
+        </button>
+        <button class="mrow" data-theme-pick="jelly">
+          <span class="th-sw"><i style="background:#FFE7EE"></i><i style="background:#FF8FA3"></i><i style="background:#FFD98E"></i></span>
+          <span class="mt">果冻可爱</span>
+          <span class="ck" data-ck="jelly"></span>
+        </button>
+        <button class="mrow" data-theme-pick="game">
+          <span class="th-sw"><i style="background:#0D1224"></i><i style="background:#00E5FF"></i><i style="background:#7C4DFF"></i></span>
+          <span class="mt">电玩霓虹</span>
+          <span class="ck" data-ck="game"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sec" id="secAi">
+      <p class="sec-title">拍照识别</p>
+      <div class="panel">
+        <button class="mrow" data-act="toggle-ai">
+          <span class="mi" style="background:#E3F0FF">🤖</span>
+          <span class="mt">AI 云端识别<span style="display:block;font-size:10px;color:var(--muted);font-weight:400">DeepSeek 视觉模型，更准 · 照片会上传处理</span></span>
+          <span class="ck" id="aiCk"></span>
+        </button>
+        <div class="ai-key-row">
+          <input class="field" id="aiKey" type="password" placeholder="粘贴你自己的 DeepSeek API Key（sk-…）" autocomplete="off">
+          <button data-act="save-ai-key">保存</button>
+        </div>
+        <p class="ai-note" id="aiState"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-title">库存概览</p>
+      <div class="panel">
+        <div class="dist" id="distBox"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-title">整理与备份</p>
+      <div class="panel">
+        <button class="mrow" data-act="open-archive">
+          <span class="mi" style="background:#F0EAFB">🗃️</span>
+          <span class="mt">用完 / 丢弃的格子</span>
+          <span class="ms" id="arcCount">0 件</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="compact">
+          <span class="mi" style="background:#E8F7F1">🪶</span>
+          <span class="mt">照片瘦身<span style="display:block;font-size:10px;color:var(--muted);font-weight:400" id="usageInfo">已用 —</span></span>
+          <span class="ms" id="usagePct">—</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="export">
+          <span class="mi" style="background:#DFF5EE">💾</span>
+          <span class="mt">导出备份到文件</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="restore-bk" id="bkRow">
+          <span class="mi" style="background:#FFF3D9">⏳</span>
+          <span class="mt">恢复上次数据<span style="display:block;font-size:10px;color:var(--muted);font-weight:400" id="bkInfo"></span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="import">
+          <span class="mi" style="background:#E6F0FF">📥</span>
+          <span class="mt">从备份文件导入</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="install">
+          <span class="mi" style="background:#FFF3D9">📱</span>
+          <span class="mt">添加到手机桌面</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="mrow" data-act="clear">
+          <span class="mi" style="background:#FFE7EC">🧹</span>
+          <span class="mt" style="color:#C25552">清空所有数据</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="about-card">
+      <div class="ae">🫧</div>
+      <h4>格子巫 v2.0</h4>
+      <p>专为「买多了就忘了」的你<br>每天打开看一眼，过期的都被温柔提醒</p>
+    </div>
+    <div style="height:20px"></div>
+  </section>
+</div>
+
+<!-- ========== NAV ========== -->
+<nav class="tabbar">
+  <button class="tab on" id="tabHome"><span class="ti">🗂️</span><span>格子</span></button>
+  <button class="fab" id="fabAdd">＋</button>
+  <button class="tab" id="tabMine"><span class="ti">🙋</span><span>我的</span></button>
+</nav>
+
+<!-- ========== MASK ========== -->
+<div class="mask" id="mask"></div>
+
+<!-- ========== FORM SHEET ========== -->
+<div class="sheet" id="sheetForm">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2 id="formTitle">添加一件</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="f-label">它叫什么 <span class="tip">必填</span></div>
+    <input class="field" id="fName" placeholder="比如：兰蔻小黑瓶精华" maxlength="30" autocomplete="off">
+
+    <div class="f-label">放进哪个格子</div>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="f-label">什么时候到期</div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="fixed">知道具体日期</button>
+      <button data-mode="pao">开封后用多久</button>
+    </div>
+
+    <div id="fixedBox" style="margin-top:10px">
+      <input class="field" type="date" id="fExpiry" readonly>
+      <div class="tip-line" style="font-size:10.5px;color:#C4B4AD;margin:7px 4px 0">包装上「EXP / 保质期至」的日期</div>
+    </div>
+
+    <div id="paoBox" class="hidden" style="margin-top:10px">
+      <div class="two">
+        <div>
+          <div style="font-size:10.5px;color:#C4B4AD;margin:0 4px 6px">开封日期</div>
+          <input class="field" type="date" id="fOpen" readonly>
+        </div>
+        <div>
+          <div style="font-size:10.5px;color:#C4B4AD;margin:0 4px 6px">可用月数</div>
+          <input class="field" type="number" id="fPao" min="1" max="60" value="12">
+        </div>
+      </div>
+      <div class="mini-chips" id="paoChips">
+        <button class="mini" data-pao="3">3 个月</button>
+        <button class="mini" data-pao="6">6 个月</button>
+        <button class="mini on" data-pao="12">12 个月</button>
+        <button class="mini" data-pao="18">18 个月</button>
+        <button class="mini" data-pao="24">24 个月</button>
+      </div>
+    </div>
+
+    <div class="preview" id="expPreview">选好日期后这里会自动算 ✨</div>
+
+    <div class="f-label">还剩多少</div>
+    <div class="range-wrap">
+      <input type="range" id="fRemain" min="0" max="100" step="5" value="100">
+      <span class="range-num" id="remainTxt">100%</span>
+    </div>
+    <div class="mini-chips" id="remainChips">
+      <button class="mini on" data-rem="100">满的</button>
+      <button class="mini" data-rem="75">大半</button>
+      <button class="mini" data-rem="50">一半</button>
+      <button class="mini" data-rem="20">快用完</button>
+      <button class="mini" data-rem="0">空了</button>
+    </div>
+
+    <details class="more">
+      <summary>更多信息（可选）</summary>
+      <div class="more-body">
+        <div class="two">
+          <div>
+            <div style="font-size:10.5px;color:#C4B4AD;margin:4px 4px 6px">品牌</div>
+            <input class="field" id="fBrand" placeholder="兰蔻" maxlength="20">
+          </div>
+          <div>
+            <div style="font-size:10.5px;color:#C4B4AD;margin:4px 4px 6px">规格</div>
+            <input class="field" id="fSpec" placeholder="50ml" maxlength="20">
+          </div>
+        </div>
+        <div class="f-label" style="margin-top:14px">放在哪</div>
+        <input class="field" id="fPlace" placeholder="比如：卫生间镜柜第二层" maxlength="30">
+        <div class="f-label">备注</div>
+        <textarea class="field" id="fNote" placeholder="打开后有点稠 / 用完记得回购…" maxlength="120"></textarea>
+        <div class="f-label">拍照记一下</div>
+        <div class="photo-box" id="photoBox">
+          <span class="ph-ic">📷</span>
+          <span>点这里拍照 / 选图</span>
+        </div>
+        <input type="file" accept="image/*" id="photoInput" class="hidden" multiple>
+      </div>
+    </details>
+  </div>
+  <div class="sheet-foot">
+    <button class="primary" id="saveBtn">放进格子 ✨</button>
+  </div>
+</div>
+
+<!-- ========== ADD MENU SHEET ========== -->
+<div class="sheet" id="sheetMenu">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2>添加一件</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body" style="padding-bottom:24px">
+    <div class="opt-grid">
+      <button class="opt" data-add="scan">
+        <span class="oi" style="background:#FFE7EE">📷</span>
+        <div>
+          <h4>拍照智能录入</h4>
+          <p>拍包装或一次选多张图，自动认出名字和到期日</p>
+        </div>
+      </button>
+      <button class="opt" data-add="manual">
+        <span class="oi" style="background:#DFF5EE">✍️</span>
+        <div>
+          <h4>手动填写</h4>
+          <p>自己填信息，最快 10 秒记一件</p>
+        </div>
+      </button>
+      <button class="opt opt-wide" data-add="paste">
+        <span class="oi" style="background:#EDE8FF">🔗</span>
+        <div>
+          <h4>链接 / 文字导入</h4>
+          <p>粘贴商品链接、分享文案或产品介绍，自动读出名、品牌、规格和类目</p>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCAN SHEET ========== -->
+<div class="sheet" id="sheetScan">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2>拍照智能录入</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="hint-line" id="scanHint">📷 对准包装上的<b>名字和日期</b>拍一张，或一次选多张图（每张生成一件）。<br>没认出来的字段直接点进去改就好。</div>
+    <div class="ai-banner hidden" id="aiBanner">
+      <span>🤖 名字 / 品牌 / 日期想识别得又快又准？<br>开启 AI 云端识别，只需粘贴一次 Key</span>
+      <button data-act="goto-ai">去开启</button>
+    </div>
+
+    <div class="scan-photos" id="scanPhotos"></div>
+    <input type="file" id="scanInput" accept="image/*" multiple class="hidden">
+
+    <div class="scan-tools">
+      <span class="scan-state" id="scanState">还没有照片</span>
+      <button class="rescan hidden" id="scanStart">🔄 重新识别</button>
+    </div>
+
+    <div id="scanResults"></div>
+  </div>
+  <div class="sheet-foot">
+    <button class="primary" id="scanSave" disabled>保存到格子</button>
+  </div>
+</div>
+
+<!-- ========== IMPORT SHEET（链接 / 文字导入） ========== -->
+<div class="sheet" id="sheetImport">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2>链接 / 文字导入</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="hint-line">🔗 把<b>商品链接</b>、App 里的<b>分享文案</b>，或一段<b>产品介绍</b>粘进来。<br>会自动读出名 / 品牌 / 规格 / 类目，<b>原文没有的信息一律留空</b>，再由你补。<br>链接会尝试读取网页内容；有些 App 有防抓取，把页面文字一起粘进来同样能识别。</div>
+    <textarea class="field imp-text" id="impText" maxlength="4000" placeholder="支持这几种：&#10;· 商品页链接 https://item.taobao.com/...&#10;· 分享文案：【淘宝】兰蔻小黑瓶精华 50ml 保质期3年...&#10;· 或者一段产品介绍文字"></textarea>
+    <div class="imp-bar">
+      <button data-imp="clip">📋 读剪贴板</button>
+      <button data-imp="clear">清空</button>
+      <span class="imp-note" id="impNote"></span>
+    </div>
+    <button class="primary imp-go" id="impGo" data-imp="parse">✨ 智能解析</button>
+    <div id="impResults"></div>
+  </div>
+  <div class="sheet-foot">
+    <button class="primary" id="impSave" disabled>保存到格子</button>
+  </div>
+</div>
+
+<!-- ========== DETAIL SHEET ========== -->
+<div class="sheet" id="sheetDetail">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2>宝贝详情</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body" id="detailBody"></div>
+</div>
+
+<!-- ========== ARCHIVE SHEET ========== -->
+<div class="sheet" id="sheetArchive">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h2>用完 / 丢弃的格子</h2>
+    <button class="close" data-act="close-sheet">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p style="font-size:11.5px;color:#A99A93;margin:2px 4px 12px">这里存着已经用完、或者过期后丢掉的东西，随时可以恢复回格子。</p>
+    <div class="arc" id="arcList"></div>
+  </div>
+</div>
+
+<!-- ========== DIALOG ========== -->
+<div class="dlg-mask" id="dlgMask">
+  <div class="dlg">
+    <h3 id="dlgTitle">提示</h3>
+    <p id="dlgDesc"></p>
+    <div class="dlg-btns" id="dlgBtns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 自定义类目 -->
+<div class="dp-mask" id="catMask">
+  <div class="dp-card">
+    <div class="dp-head">
+      <span>自定义类目</span>
+      <button type="button" class="dp-link" id="catClose">关闭</button>
+    </div>
+    <input class="field" id="catName" placeholder="类目名字，最多 6 字，如 母婴 / 零食 / 宠物" maxlength="6">
+    <div class="cat-emoji" id="catEmoji"></div>
+    <div class="cat-list" id="catList"></div>
+    <div class="dp-foot">
+      <span style="font-size:11px;color:var(--muted)">建好后可在这里删除</span>
+      <button type="button" class="dp-ok" id="catSave">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- 自定义日期选择器：原生 date 输入在部分手机上只能逐月翻，这里支持直接选年 -->
+<div class="dp-mask" id="dpMask">
+  <div class="dp-card">
+    <div class="dp-head">
+      <span id="dpTitle">选择日期</span>
+      <button type="button" id="dpClear" class="dp-link">清除</button>
+    </div>
+    <div class="dp-ym">
+      <select id="dpYear" class="dp-sel"></select><span>年</span>
+      <select id="dpMonth" class="dp-sel"></select><span>月</span>
+    </div>
+    <div class="dp-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="dp-grid" id="dpGrid"></div>
+    <div class="dp-foot">
+      <button type="button" id="dpToday" class="dp-link">回到今年</button>
+      <button type="button" id="dpOk" class="dp-ok">确定</button>
+    </div>
+  </div>
+</div>
+<input type="file" accept="application/json,.json" id="importInput" class="hidden">
+
+<script>
+/* =========================================================
+   格子巫 · 日用品小管家
+   纯本地存储 · 无网络依赖
+   ========================================================= */
+const KEY = 'gezipu.v1';
+
+const CATS = [
+  { id:'makeup',   name:'化妆品', emoji:'💄', bg:'#FFE7EE', bar:'#FFAFC7' },
+  { id:'skin',     name:'护肤品', emoji:'🧴', bg:'#E8F0FF', bar:'#A9C4FF' },
+  { id:'wash',     name:'洗护',   emoji:'🧼', bg:'#DFF5EE', bar:'#8FDFC9' },
+  { id:'medicine', name:'药品',   emoji:'💊', bg:'#FFF3D9', bar:'#FFC96B' },
+  { id:'other',    name:'其他',   emoji:'📦', bg:'#F0EAFB', bar:'#C6B8FF' }
+];
+/* 自定义类目：存在 gezipu.cats，和内置 5 类合并使用 */
+const CAT_STORE = 'gezipu.cats';
+const CAT_COLORS = [
+  { bg:'#FFE7EE', bar:'#FFAFC7' }, { bg:'#E8F0FF', bar:'#A9C4FF' },
+  { bg:'#DFF5EE', bar:'#8FDFC9' }, { bg:'#FFF3D9', bar:'#FFC96B' },
+  { bg:'#F0EAFB', bar:'#C6B8FF' }, { bg:'#E6F6FF', bar:'#8ED8F8' },
+  { bg:'#FFEFE2', bar:'#FFB88C' }, { bg:'#EAF7E1', bar:'#A8D97F' }
+];
+/* 类目读得很频繁（列表每张卡片都要 catOf），加内存缓存，避免反复读 localStorage + JSON.parse */
+let CAT_CACHE = null, ALL_CATS_CACHE = null;
+function bustCats(){ CAT_CACHE = null; ALL_CATS_CACHE = null; }
+function customCats(){
+  if(CAT_CACHE) return CAT_CACHE;
+  try{
+    const a = JSON.parse(localStorage.getItem(CAT_STORE) || '[]');
+    CAT_CACHE = Array.isArray(a) ? a.filter(c => c && c.id && c.name) : [];
+  }catch(e){ CAT_CACHE = []; }
+  return CAT_CACHE;
+}
+function allCats(){
+  if(!ALL_CATS_CACHE) ALL_CATS_CACHE = CATS.concat(customCats());
+  return ALL_CATS_CACHE;
+}
+function catOf(id){ return allCats().find(c => c.id === id) || CATS[4]; }
+/* 存进数据的类目必须是存在的，否则删掉自定义类目后会出现「幽灵分类」 */
+function validCat(id){ return allCats().some(c => c.id === id) ? id : 'other'; }
+function catRank(id){ const i = allCats().findIndex(c => c.id === id); return i < 0 ? 99 : i; }
+function applyCatColors(){
+  customCats().forEach((c, i) => {
+    const col = c.color || CAT_COLORS[i % CAT_COLORS.length];
+    const st = document.documentElement.style;
+    st.setProperty(`--cat-${c.id}-bg`, col.bg);
+    st.setProperty(`--cat-${c.id}-bar`, col.bar);
+  });
+}
+function addCustomCat(name, emoji){
+  const list = customCats();
+  const c = {
+    id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4),
+    name: String(name).slice(0, 6),
+    emoji: emoji || '📦',
+    color: CAT_COLORS[list.length % CAT_COLORS.length]
+  };
+  const next = list.concat([c]);
+  try{ localStorage.setItem(CAT_STORE, JSON.stringify(next)); }catch(e){}
+  bustCats();
+  applyCatColors();
+  return c;
+}
+function delCustomCat(id){
+  const list = customCats().filter(c => c.id !== id);
+  try{ localStorage.setItem(CAT_STORE, JSON.stringify(list)); }catch(e){}
+  bustCats();
+  let moved = 0;
+  store.items.forEach(i => { if(i.category === id){ i.category = 'other'; moved++; } });
+  if(moved) save();
+  if(ui.cat === id) ui.cat = 'all';
+  buildChips(); renderAll();
+  toast(moved ? `类目已删除，${moved} 件挪到「其他」` : '类目已删除');
+}
+
+/* ---------- 日期工具 ---------- */
+const pad = n => String(n).padStart(2,'0');
+const toISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayISO = () => toISO(new Date());
+function parseISO(s){
+  if(!s) return null;
+  const m = String(s).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, mo - 1, d);
+  if(dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;   // 2027-02-30 这类不存在的日期
+  return dt;
+}
+function addMonths(iso, n){
+  const d = parseISO(iso);
+  if(!d) return '';
+  const day = d.getDate();
+  d.setMonth(d.getMonth() + Number(n));
+  if(d.getDate() < day) d.setDate(0);
+  return toISO(d);
+}
+function daysUntil(iso){
+  const d = parseISO(iso);
+  if(!d) return null;
+  const t = new Date();
+  const a = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  const b = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((b - a) / 86400000);
+}
+function expiryOf(it){
+  if(it.mode === 'pao'){
+    if(!it.openDate || !it.paoMonths) return '';
+    return addMonths(it.openDate, it.paoMonths);
+  }
+  return it.expiryDate || '';
+}
+function leftOf(it){
+  const e = expiryOf(it);
+  return e ? daysUntil(e) : null;
+}
+function stateOf(it){
+  const d = leftOf(it);
+  if(d === null) return 'ok';
+  if(d < 0) return 'bad';
+  if(d <= 30) return 'soon';
+  return 'ok';
+}
+
+/* ---------- 状态 ---------- */
+let store = { items: [] };
+let ui = { cat:'all', status:'all', q:'', sort:'expiry', editingId:null, detailId:null, formCat:'skin', formMode:'fixed', photos:[] };
+
+/* ---------- 存储（照片进 IndexedDB，元数据进 localStorage） ----------
+   localStorage 只有约 5MB，装不下照片；IndexedDB 是 GB 级配额。
+   内存里照片永远是完整 dataURL，界面代码不用改；
+   落盘时照片被抽走换成 @@p:key 引用，按内容去重存进 IndexedDB，
+   启动时再从库里还原回内存。 */
+const BK_KEY = 'gezipu.bk';
+const PH_REF = '@@p:';
+const PH_DB_NAME = 'gezipu-ph';
+let lastSnapAt = 0, prevRaw = null;
+let phDB = null, phDBFailed = false;
+const PH_MEMO = new Map();   /* dataURL -> key，同一张照片不重复算哈希 */
+let PH_PENDING = {};         /* key -> dataURL，等待写入 IndexedDB（失败保留，下次 save 重试） */
+
+function phOpen(){
+  if(phDB) return Promise.resolve(phDB);
+  if(phDBFailed || !window.indexedDB) return Promise.reject(new Error('idb unavailable'));
+  return new Promise((res, rej) => {
+    let req;
+    try{ req = indexedDB.open(PH_DB_NAME, 1); }catch(e){ phDBFailed = true; return rej(e); }
+    req.onupgradeneeded = e => { try{ e.target.result.createObjectStore('ph'); }catch(_){} };
+    req.onsuccess = e => { phDB = e.target.result; res(phDB); };
+    req.onerror = () => { phDBFailed = true; rej(req.error || new Error('idb fail')); };
+  });
+}
+function phKey(d){
+  let h1 = 5381, h2 = 52711;
+  for(let i = 0; i < d.length; i++){
+    h1 = (h1 * 33 ^ d.charCodeAt(i)) >>> 0;
+    h2 = (h2 * 31 ^ (d.charCodeAt(d.length - 1 - i) + i)) >>> 0;
+  }
+  return d.length.toString(36) + '-' + h1.toString(36) + h2.toString(36);
+}
+/* 深拷贝一份 items，把照片换成引用；返回 [瘦身 JSON, key->dataURL] */
+function extractPhotos(items){
+  const photos = {};
+  const swap = v => {
+    if(typeof v !== 'string') return v;
+    if(v.startsWith(PH_REF) || !v.startsWith('data:image')) return v;
+    let k = PH_MEMO.get(v);
+    if(!k){ k = phKey(v); PH_MEMO.set(v, k); }
+    photos[k] = v; PH_PENDING[k] = v;
+    return PH_REF + k;
+  };
+  const clone = (items || []).map(it => {
+    const c = Object.assign({}, it);
+    if(Array.isArray(c.photos)) c.photos = c.photos.map(swap);
+    if(c.photo) c.photo = swap(c.photo);
+    if(c.photoFull) c.photoFull = swap(c.photoFull);
+    return c;
+  });
+  return [JSON.stringify({ version: 1, items: clone }), photos];
+}
+let phWriting = false;
+function flushPhotos(){
+  if(phDBFailed || phWriting) return;
+  const entries = Object.entries(PH_PENDING);
+  if(!entries.length) return;
+  phWriting = true;
+  phOpen().then(db => new Promise((res, rej) => {
+    try{
+      const tx = db.transaction('ph', 'readwrite');
+      const st = tx.objectStore('ph');
+      entries.forEach(([k, v]) => st.put(v, k));
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    }catch(e){ rej(e); }
+  })).then(() => {
+    entries.forEach(([k]) => { delete PH_PENDING[k]; });
+  }).catch(e => {
+    console.warn('照片库写入失败，下次保存时重试', e);
+  }).finally(() => { phWriting = false; });
+}
+function collectRefs(items){
+  const keys = new Set();
+  const add = v => { if(typeof v === 'string' && v.startsWith(PH_REF)) keys.add(v.slice(PH_REF.length)); };
+  (items || []).forEach(it => { (it.photos || []).forEach(add); add(it.photo); add(it.photoFull); });
+  return Array.from(keys);
+}
+/* 把 items 里的照片引用从 IndexedDB 还原成 dataURL */
+function hydrate(items){
+  const keys = collectRefs(items);
+  if(!keys.length) return Promise.resolve();
+  return phOpen().then(db => Promise.all(keys.map(k => new Promise(res => {
+    let r;
+    try{ r = db.transaction('ph', 'readonly').objectStore('ph').get(k); }
+    catch(e){ return res([k, '']); }
+    r.onsuccess = () => res([k, typeof r.result === 'string' ? r.result : '']);
+    r.onerror = () => res([k, '']);
+  })))).then(list => {
+    const map = {};
+    list.forEach(([k, v]) => { map[k] = v; if(v) PH_MEMO.set(v, k); });
+    const fix = v => (typeof v === 'string' && v.startsWith(PH_REF)) ? (map[v.slice(PH_REF.length)] || '') : v;
+    (items || []).forEach(it => {
+      if(Array.isArray(it.photos)) it.photos = it.photos.map(fix).filter(Boolean);
+      it.photo = fix(it.photo);
+      it.photoFull = fix(it.photoFull);
+      if(!Array.isArray(it.photos)) it.photos = it.photo ? [it.photo] : [];
+      if(!it.photo && it.photos[0]) it.photo = it.photos[0];
+    });
+  });
+}
+/* 删除库里已经没有任何引用的照片（瘦身/删除后清垃圾）；快照里引用的照片必须保留 */
+function phGC(){
+  phOpen().then(db => new Promise((res, rej) => {
+    const keep = new Set(collectRefs(store.items));
+    try{
+      const bk = JSON.parse(localStorage.getItem(BK_KEY) || 'null');
+      if(bk && bk.body){
+        collectRefs((JSON.parse(bk.body).items || [])).forEach(k => keep.add(k));
+      }
+    }catch(e){}
+    try{
+      const tx = db.transaction('ph', 'readwrite');
+      const st = tx.objectStore('ph');
+      const req = st.openCursor();
+      req.onsuccess = e => {
+        const c = e.target.result;
+        if(c){ if(!keep.has(String(c.key))) c.delete(); c.continue(); }
+      };
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    }catch(e){ rej(e); }
+  })).catch(() => {});
+}
+function phClear(){
+  phOpen().then(db => new Promise((res, rej) => {
+    try{
+      const tx = db.transaction('ph', 'readwrite');
+      tx.objectStore('ph').clear();
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    }catch(e){ rej(e); }
+  })).catch(() => {});
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      prevRaw = raw;
+      const data = JSON.parse(raw);
+      store.items = Array.isArray(data) ? data : (data.items || []);
+      // 老数据只有单张 photo，统一补成 photos 数组
+      store.items.forEach(i => {
+        if(!Array.isArray(i.photos)) i.photos = i.photo ? [i.photo] : [];
+        if(!i.photo && i.photos[0]) i.photo = i.photos[0];
+      });
+    }
+  }catch(e){ console.warn('load fail', e); }
+}
+/* 把一份完整数据存进「上一版」槽位（照片已是轻引用，几乎不会再超） */
+function snapshot(reason, raw){
+  try{
+    let body;
+    if(raw){ body = raw; }
+    else { const [slim] = extractPhotos(store.items); body = slim; }
+    if(body.length > 4000000) return;
+    localStorage.setItem(BK_KEY, JSON.stringify({ at: Date.now(), reason: reason || 'auto', body }));
+  }catch(e){}
+}
+function backupInfo(){
+  try{
+    const b = JSON.parse(localStorage.getItem(BK_KEY) || 'null');
+    if(!b || !b.body) return null;
+    const items = JSON.parse(b.body).items || [];
+    return { at: b.at, n: items.length, reason: b.reason };
+  }catch(e){ return null; }
+}
+function restoreBackup(){
+  const info = backupInfo();
+  if(!info){ toast('还没有可恢复的快照'); return; }
+  let items = null;
+  try{ items = JSON.parse(JSON.parse(localStorage.getItem(BK_KEY)).body).items || []; }catch(e){}
+  if(!items){ toast('快照读不出来'); return; }
+  const when = new Date(info.at);
+  dialog({ title:'恢复上次数据？', desc:`快照时间：${when.getMonth()+1}月${when.getDate()}日 ${pad(when.getHours())}:${pad(when.getMinutes())}（${info.n} 件）\n恢复后，现在这份内容会自动存为新的快照。`, actions:[
+    { label:'恢复', value:true, primary:true },
+    { label:'取消', value:null }] }).then(ok => {
+    if(!ok) return;
+    snapshot('before-restore');   // 当前内容存为快照（要恢复的内容已在上面的内存里，不受影响）
+    // 快照里存的是照片引用，先把照片从库里取回来
+    hydrate(items).catch(() => {}).then(() => {
+      items.forEach(i => {
+        if(!Array.isArray(i.photos)) i.photos = i.photo ? [i.photo] : [];
+        if(!i.photo && i.photos[0]) i.photo = i.photos[0];
+      });
+      store.items = items;
+      save();
+      renderAll();
+      toast(`已恢复 ${items.length} 件 ↩`);
+    });
+  });
+}
+function save(){
+  try{
+    /* 照片抽走后，localStorage 里只剩轻量元数据，几乎不会再遇到空间不足 */
+    const next = extractPhotos(store.items)[0];
+    try{
+      localStorage.setItem(KEY, next);
+    }catch(e1){
+      try{ localStorage.removeItem(BK_KEY); }catch(_){}
+      localStorage.setItem(KEY, next);
+    }
+    /* 主数据安全之后再留上一版快照 */
+    if(prevRaw && prevRaw !== next && Date.now() - lastSnapAt > 10 * 60 * 1000){
+      snapshot('auto', prevRaw);
+      lastSnapAt = Date.now();
+    }
+    prevRaw = next;
+    flushPhotos();
+    return true;
+  }catch(e){
+    toast('手机存储空间不够了，去「我的」点「照片瘦身」或删几张照片');
+    return false;
+  }
+}
+
+/* ---------- 体积看板（真实配额来自浏览器的 storage.estimate，GB 级） ---------- */
+function usageBytes(){
+  try{
+    let n = 0;
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i) || '';
+      n += (k.length + (localStorage.getItem(k) || '').length) * 2;
+    }
+    return n;
+  }catch(e){ return 0; }
+}
+function fmtSize(n){
+  const mb = n / 1048576;
+  if(mb < 0.1) return '<0.1MB';
+  if(mb < 1024) return mb.toFixed(1) + 'MB';
+  const gb = mb / 1024;
+  return (gb >= 10 ? Math.round(gb) : Math.round(gb * 10) / 10) + 'GB';
+}
+async function storageInfo(){
+  let used = usageBytes();
+  let quota = 5 * 1048576;
+  try{
+    if(navigator.storage && navigator.storage.estimate){
+      const est = await navigator.storage.estimate();
+      if(est.usage) used = est.usage;
+      if(est.quota) quota = est.quota;
+    }
+  }catch(e){}
+  const cap = Math.min(quota, 10 * 1073741824);   /* 展示上限 10G，实际以浏览器给的配额为准 */
+  const pct = Math.min(100, Math.round(used / Math.max(1, cap) * 100));
+  return { used, quota, cap, pct, text: fmtSize(used), capText: fmtSize(cap) };
+}
+function photoBytes(){
+  let n = 0;
+  store.items.forEach(it => (it.photos || []).forEach(p => { if(typeof p === 'string') n += p.length * 2; }));
+  return n;
+}
+/* ---------- 历史照片瘦身 ---------- */
+async function compactPhotos(){
+  const jobs = [];
+  store.items.forEach(it => (it.photos || []).forEach((p, i) => {
+    if(typeof p === 'string' && p.startsWith('data:') && p.length > PHOTO_BUDGET * 1.05) jobs.push({ it, i });
+  }));
+  if(!jobs.length){
+    toast(`照片都很轻啦：${store.items.length} 件物品，照片共约 ${Math.round(photoBytes()/1024/1024*10)/10}MB`);
+    return;
+  }
+  const before = photoBytes();
+  const savedEst = Math.round(jobs.reduce((s, j) => s + j.it.photos[j.i].length * 2, 0) / 1024);
+  const ok = await dialog({
+    title: '给照片瘦身？',
+    desc: `有 ${jobs.length} 张照片偏大（约 ${savedEst}KB）。压缩后手机上看着几乎一样，画质会略降一点。\n名称、日期、分类都不会动。`,
+    actions: [{ label: '开始瘦身', value: true, primary: true }, { label: '取消', value: null }]
+  });
+  if(!ok) return;
+  let done = 0, fail = 0;
+  for(const j of jobs){
+    try{
+      const cv = await dataToCv(j.it.photos[j.i]);
+      const small = compressCanvas(cv);
+      if(small && small.length < j.it.photos[j.i].length) j.it.photos[j.i] = small;
+      done++;
+    }catch(e){ fail++; }
+    if(done && done % 4 === 0) toast(`正在瘦身 ${done}/${jobs.length}…`);
+  }
+  /* 首图引用同步 */
+  store.items.forEach(it => {
+    if(Array.isArray(it.photos) && it.photos[0]){
+      it.photo = it.photos[0];
+      if(it.photoFull) it.photoFull = it.photos[0];
+    }
+  });
+  /* 瘦身不改任何字段，旧快照里还留着大图引用，直接作废，免得白瘦一场 */
+  try{ localStorage.removeItem(BK_KEY); }catch(e){}
+  prevRaw = extractPhotos(store.items)[0];   /* 防止 save 再把旧引用存成快照 */
+  save();
+  phGC();          /* 顺手把库里已经没有引用的旧照片清掉 */
+  renderAll();
+  const saved = Math.max(0, Math.round((before - photoBytes()) / 1024));
+  toast(fail ? `瘦身完成，省下约 ${fmtSize(saved * 1024)}（${fail} 张跳过）` : `瘦身完成，省下约 ${fmtSize(saved * 1024)} ✧`);
+}
+
+/* ---------- 小工具 ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2100);
+}
+function dialog({ title, desc, actions }){
+  return new Promise(resolve => {
+    $('#dlgTitle').textContent = title || '提示';
+    $('#dlgDesc').textContent = desc || '';
+    const box = $('#dlgBtns');
+    box.innerHTML = '';
+    (actions || [{label:'好', value:true, primary:true}]).forEach(a => {
+      const b = document.createElement('button');
+      b.textContent = a.label;
+      if(a.primary) b.classList.add('p');
+      if(a.danger) b.classList.add('danger');
+      b.onclick = () => { closeDialog(); resolve(a.value); };
+      box.appendChild(b);
+    });
+    $('#dlgMask').classList.add('show');
+  });
+}
+function closeDialog(){ $('#dlgMask').classList.remove('show'); }
+
+/* ---------- 自定义日期选择器（原生 date 在部分手机只能逐月翻） ---------- */
+let dpTarget = null, dpView = null;
+const DP_Y0 = 2000, DP_Y1 = 2045;
+function openDatePicker(input){
+  dpTarget = input;
+  const v = input.value || '';
+  const d = v ? parseISO(v) : new Date();
+  dpView = { y: d.getFullYear(), m: d.getMonth() + 1, sel: v || '' };
+  const ys = $('#dpYear'), ms = $('#dpMonth');
+  if(!ys.options.length){
+    for(let y = DP_Y0; y <= DP_Y1; y++) ys.add(new Option(y + ' 年', y));
+    for(let m = 1; m <= 12; m++) ms.add(new Option(m + ' 月', m));
+    ys.onchange = () => { dpView.y = Number(ys.value); renderDpGrid(); };
+    ms.onchange = () => { dpView.m = Number(ms.value); renderDpGrid(); };
+  }
+  ys.value = dpView.y; ms.value = dpView.m;
+  $('#dpTitle').textContent = input.id === 'fOpen' ? '什么时候开封的？' : '什么时候到期？';
+  renderDpGrid();
+  $('#dpMask').classList.add('show');
+}
+function renderDpGrid(){
+  const { y, m, sel } = dpView;
+  const grid = $('#dpGrid');
+  grid.innerHTML = '';
+  const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7;   // 周一开头
+  const dim = new Date(y, m, 0).getDate();
+  const todayIso = todayISO();
+  for(let i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+  for(let d = 1; d <= dim; d++){
+    const iso = `${y}-${pad(m)}-${pad(d)}`;
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = d;
+    if(iso === sel) b.classList.add('sel');
+    if(iso === todayIso) b.classList.add('today');
+    b.onclick = () => { dpView.sel = iso; renderDpGrid(); };
+    grid.appendChild(b);
+  }
+}
+function dpCommit(){
+  if(dpTarget && dpView && dpView.sel){
+    dpTarget.value = dpView.sel;
+    dpTarget.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  closeDp();
+}
+function closeDp(){ $('#dpMask').classList.remove('show'); dpTarget = null; }
+$('#dpOk').onclick = dpCommit;
+$('#dpClear').onclick = () => {
+  if(dpTarget){ dpTarget.value = ''; dpTarget.dispatchEvent(new Event('change', { bubbles: true })); }
+  closeDp();
+};
+$('#dpToday').onclick = () => {
+  const now = new Date();
+  dpView.y = now.getFullYear(); dpView.m = now.getMonth() + 1;
+  $('#dpYear').value = dpView.y; $('#dpMonth').value = dpView.m;
+  renderDpGrid();
+};
+$('#dpMask').onclick = ev => { if(ev.target.id === 'dpMask') closeDp(); };
+/* 所有的 date 输入框：点了就弹自选日期（不再用系统逐月翻页的控件） */
+document.addEventListener('click', ev => {
+  const inp = ev.target.closest('input[type="date"]');
+  if(inp){ ev.preventDefault(); openDatePicker(inp); }
+});
+
+/* ---------- 自定义类目弹窗 ---------- */
+const CAT_EMOJIS = ['📦','🍼','🧸','🍪','🐱','🌿','🧽','🪥','👕','🧦','🎁','🍵'];
+let catCtx = { mode: 'form', idx: -1 };
+function openCatModal(mode, idx){
+  catCtx = { mode: mode || 'form', idx: (idx == null ? -1 : Number(idx)) };
+  $('#catName').value = '';
+  $('#catEmoji').innerHTML = CAT_EMOJIS.map((e, i) =>
+    `<button type="button" data-emoji="${e}" class="${i === 0 ? 'on' : ''}">${e}</button>`).join('');
+  renderCatList();
+  $('#catMask').classList.add('show');
+  setTimeout(() => { try{ $('#catName').focus(); }catch(e){} }, 300);
+}
+function renderCatList(){
+  const list = customCats();
+  $('#catList').innerHTML = list.length
+    ? list.map(c => `<span class="ci">${c.emoji} ${esc(c.name)}<button type="button" data-cat-del="${c.id}">✕</button></span>`).join('')
+    : '<span style="font-size:11px;color:var(--muted)">还没有自定义类目</span>';
+}
+function saveCatModal(){
+  const name = $('#catName').value.trim();
+  if(!name){ toast('先给类目起个名字'); return; }
+  if(allCats().some(c => c.name === name)){ toast('这个类目已经有啦'); return; }
+  const on = $('#catEmoji .on');
+  const c = addCustomCat(name, on ? on.dataset.emoji : '📦');
+  $('#catMask').classList.remove('show');
+  buildChips();
+  if(catCtx.mode === 'scan' && scan.items[catCtx.idx]){
+    scan.items[catCtx.idx].cat = c.id;
+    scan.items[catCtx.idx].catManual = true;
+    renderScan();
+  }else{
+    setFormCat(c.id);
+  }
+  renderMine();
+  toast(`已创建「${c.emoji} ${c.name}」`);
+}
+$('#catSave').onclick = saveCatModal;
+$('#catClose').onclick = () => $('#catMask').classList.remove('show');
+$('#catMask').onclick = ev => { if(ev.target.id === 'catMask') $('#catMask').classList.remove('show'); };
+$('#catName').addEventListener('keydown', ev => { if(ev.key === 'Enter'){ ev.preventDefault(); saveCatModal(); } });
+$('#catEmoji').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-emoji]');
+  if(!b) return;
+  $$('#catEmoji button').forEach(x => x.classList.toggle('on', x === b));
+});
+$('#catList').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-cat-del]');
+  if(b) delCustomCat(b.dataset.catDel);
+});
+
+/* ---------- Sheet ---------- */
+function openSheet(el){
+  $('#mask').classList.add('show');
+  el.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheets(){
+  $('#mask').classList.remove('show');
+  $$('.sheet').forEach(s => s.classList.remove('show'));
+  document.body.style.overflow = '';
+}
+
+/* ---------- 渲染：首页 ---------- */
+/* 归档：「用完了」= done，「丢掉了」= discarded，都不算在用 */
+const isArchived = i => i.status === 'done' || i.status === 'discarded';
+function activeItems(){ return store.items.filter(i => !isArchived(i)); }
+
+function renderHome(){
+  const list = activeItems();
+  /* 到期天数只算一次（每项要建多个 Date），统计、提醒条、列表全都复用 */
+  const days = new Map();
+  list.forEach(i => days.set(i.id, leftOf(i)));
+  const dayOf = i => (days.has(i.id) ? days.get(i.id) : null);
+  const stOf = i => { const d = dayOf(i); return d === null ? 'ok' : d < 0 ? 'bad' : d <= 30 ? 'soon' : 'ok'; };
+
+  const total = list.length;
+  const soon = list.filter(i => stOf(i) === 'soon').length;
+  const bad = list.filter(i => stOf(i) === 'bad').length;
+
+  $('#sAll').textContent = total;
+  $('#sSoon').textContent = soon;
+  $('#sBad').textContent = bad;
+  $('#heroTitle').innerHTML = total
+    ? `今天也有 <em>${total}</em> 件宝贝在守护你`
+    : `格子空空的，<em>先放点什么</em>吧`;
+
+  const h = new Date().getHours();
+  $('#greet').textContent = h < 6 ? '夜深了呀' : h < 11 ? '早上好呀' : h < 14 ? '中午好呀' : h < 18 ? '下午好呀' : '晚上好呀';
+
+  // 顶部提醒条：过期的排前面，其次快到期
+  const expiring = list.filter(i => { const d = dayOf(i); return d !== null && d < 0; })
+    .concat(list.filter(i => { const d = dayOf(i); return d !== null && d >= 0 && d <= 30; }));
+  const strip = $('#alertStrip');
+  if(expiring.length){
+    strip.classList.remove('hidden');
+    const first = expiring[0];
+    const d = dayOf(first);
+    $('#alertText').textContent = d < 0
+      ? `「${first.name}」已经过期 ${-d} 天${expiring.length>1?`，另有 ${expiring.length-1} 件要留意`:''}`
+      : `「${first.name}」还有 ${d} 天到期${expiring.length>1?`，共 ${expiring.length} 件要留意`:''}`;
+  }else{
+    strip.classList.add('hidden');
+  }
+
+  $$('.stat').forEach(b => b.classList.toggle('on', b.dataset.status === ui.status && ui.status !== 'all'));
+  $$('.chip').forEach(c => c.classList.toggle('on', c.dataset.cat === ui.cat));
+
+  // 列表
+  let arr = list;
+  if(ui.cat !== 'all') arr = arr.filter(i => i.category === ui.cat);
+  if(ui.status === 'soon') arr = arr.filter(i => stOf(i) === 'soon');
+  if(ui.status === 'expired') arr = arr.filter(i => stOf(i) === 'bad');
+  if(ui.q){
+    const q = ui.q.toLowerCase();
+    arr = arr.filter(i => [i.name, i.brand, i.place, i.note, catOf(i.category).name]
+      .filter(Boolean).some(s => String(s).toLowerCase().includes(q)));
+  }
+  arr = arr.slice();
+  const sorters = {
+    expiry: (a,b) => (dayOf(a) ?? 9e9) - (dayOf(b) ?? 9e9),
+    new:    (a,b) => (b.createdAt||'').localeCompare(a.createdAt||''),
+    low:    (a,b) => (a.remaining ?? 100) - (b.remaining ?? 100),
+    cat:    (a,b) => catRank(a.category) - catRank(b.category) || (dayOf(a) ?? 9e9) - (dayOf(b) ?? 9e9),
+    name:   (a,b) => String(a.name).localeCompare(String(b.name), 'zh')
+  };
+  arr.sort(sorters[ui.sort] || sorters.expiry);
+
+  $('#listCount').textContent = `共 ${arr.length} 件` + (ui.status === 'soon' ? ' · 快到期' : ui.status === 'expired' ? ' · 已过期' : '');
+
+  const box = $('#cardList');
+  if(!arr.length){
+    const nothing = store.items.length === 0;
+    box.innerHTML = `
+      <div class="empty">
+        <span class="big">${nothing ? '🧸' : '🔍'}</span>
+        <h4>${nothing ? '你的格子还是空的' : '没找到符合条件的东西'}</h4>
+        <p>${nothing ? '把常用的护肤品、化妆品、洗漱品和药<br>一件件放进来，就不会买重复啦' : '换个关键词或分类试试～'}</p>
+        ${nothing ? '<button class="lnk" data-act="add">＋ 放第一件进去</button>' : '<button class="lnk" data-act="reset-filter">清除筛选</button>'}
+      </div>`;
+    return;
+  }
+
+  box.innerHTML = arr.map(it => {
+    const c = catOf(it.category);
+    const st = stOf(it);
+    const d = dayOf(it);
+    const rem = it.remaining == null ? 100 : it.remaining;
+    const barCls = rem <= 0 ? 'out' : rem <= 20 ? 'low' : rem <= 50 ? 'mid' : '';
+    const badgeCls = st === 'bad' ? 'b-bad' : st === 'soon' ? 'b-soon' : 'b-ok';
+    const dTxt = d === null ? '未设到期' : d < 0 ? `过期${-d}天` : d === 0 ? '今天到期' : `还剩${d}天`;
+    const thumbs = it.photo
+      ? `<img src="${it.photo}" alt="">`
+      : `<span>${c.emoji}</span>`;
+    const sub = [c.name, (it.brand && !nameHasBrand(it.name, it.brand)) ? it.brand : '', it.spec || '', it.place || ''].filter(Boolean).join('|').split('|').slice(0,3).join(' · ');
+    return `
+      <article class="card ${st==='bad'?'is-expired':''}" data-id="${it.id}">
+        <div class="thumb" style="background:var(--cat-${c.id}-bg)">${thumbs}</div>
+        <div class="card-main">
+          <div class="row1">
+            <h3>${esc(it.name)}</h3>
+            <span class="badge ${badgeCls}">${dTxt}</span>
+          </div>
+          <div class="meta">${esc(sub)}</div>
+          <div class="bar ${barCls}"><i style="width:${rem}%"></i></div>
+          <div class="meta card-foot" style="margin-top:5px">
+            <span>余量 ${rem}%${expiryOf(it) ? ' · ' + expiryOf(it) + ' 到期' : ''}</span>
+            ${st === 'bad' ? `<button class="disc-btn" data-discard="${it.id}">🚮 已丢弃</button>` : ''}
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ---------- 渲染：我的 ---------- */
+function renderMine(){
+  // 拍照识别设置
+  const cfg = aiCfg();
+  $('#aiCk').textContent = cfg.on ? '✓' : '';
+  $('#aiState').textContent = cfg.on
+    ? `Key 已保存在本机（${String(cfg.key).slice(0, 6)}…${String(cfg.key).slice(-4)}）· AI 已开启，拍照后自动上传识别`
+    : '未填 Key，正在用手机本地识别（离线可用，照片不上传）。想要更准可以填自己的 DeepSeek Key。';
+  // 数据快照
+  const bk = backupInfo();
+  $('#bkRow').style.display = bk ? '' : 'none';
+  if(bk){
+    const d = new Date(bk.at);
+    $('#bkInfo').textContent = `${d.getMonth() + 1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())} · ${bk.n} 件`;
+  }
+
+  const list = activeItems();
+  const doneN = store.items.filter(i => i.status === 'done').length;
+  const disN = store.items.filter(i => i.status === 'discarded').length;
+  $('#arcCount').textContent = `${doneN + disN} 件`;
+  // 存储占用（配额异步取，先占位再回填）
+  const uInfo = $('#usageInfo'), uPct = $('#usagePct');
+  storageInfo().then(u => {
+    if(uInfo) uInfo.textContent = `已用 ${u.text} / 可用约 ${u.capText} · 照片约 ${fmtSize(photoBytes())}`;
+    if(uPct){
+      uPct.textContent = u.pct + '%';
+      uPct.style.color = u.pct >= 85 ? '#C25552' : (u.pct >= 60 ? '#C98A3C' : '');
+    }
+  });
+
+  const cnt = new Map();
+  list.forEach(i => cnt.set(i.category, (cnt.get(i.category) || 0) + 1));
+  const counts = allCats().map(c => ({ ...c, n: cnt.get(c.id) || 0 }));
+  const max = Math.max(1, ...counts.map(c => c.n));
+  $('#distBox').innerHTML = counts.map(c => `
+    <div class="dist-row">
+      <span class="dn">${c.emoji} ${c.name}</span>
+      <span class="dist-bar"><i style="width:${Math.round(c.n/max*100)}%;background:var(--cat-${c.id}-bar)"></i></span>
+      <span class="dd">${c.n}</span>
+    </div>`).join('') + `
+    <div style="margin-top:14px;padding-top:13px;border-top:1px dashed #F2E6E0;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;font-size:12px;color:#A99A93">
+      <span>在用 ${list.length} 件</span>
+      <span>快到期 ${list.filter(i=>stateOf(i)==='soon').length}</span>
+      <span>已过期 ${list.filter(i=>stateOf(i)==='bad').length}</span>
+      <span>已用完 ${doneN}</span>
+      <span>已丢弃 ${disN}</span>
+    </div>`;
+}
+
+function renderArchive(){
+  const arch = store.items.filter(isArchived).sort((a,b) => {
+    const ta = a.usedAt || a.discardedAt || '';
+    const tb = b.usedAt || b.discardedAt || '';
+    return String(tb).localeCompare(String(ta));
+  });
+  const box = $('#arcList');
+  if(!arch.length){
+    box.innerHTML = `<div class="empty" style="padding:36px 20px"><span class="big">🗃️</span><h4>还没有用完或丢掉的东西</h4><p>用空的瓶子点「用完了」、过期的东西点「已丢弃」<br>都会收进这里，随时能恢复</p></div>`;
+    return;
+  }
+  box.innerHTML = arch.map(it => {
+    const c = catOf(it.category);
+    const dis = it.status === 'discarded';
+    const when = String(it.usedAt || it.discardedAt || '').slice(0, 10);
+    return `<div class="arc-item">
+      <div class="ai-th" style="background:var(--cat-${c.id}-bg)">${it.photo?`<img src="${it.photo}">`:c.emoji}</div>
+      <div style="min-width:0">
+        <h5>${esc(it.name)}<span class="arc-tag${dis ? ' dis' : ''}">${dis ? '已丢弃' : '已用完'}</span></h5>
+        <p>${c.name}${when ? ' · ' + when + (dis ? ' 丢弃' : ' 用完') : ''}</p>
+      </div>
+      <div class="arc-btns">
+        <button data-arc="restore" data-id="${it.id}">恢复</button>
+        <button class="d" data-arc="del" data-id="${it.id}">删除</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAll(){ renderHome(); renderMine(); }
+
+/* ---------- 分类 chips ---------- */
+function buildChips(){
+  const cats = allCats();
+  $('#catChips').innerHTML =
+    `<button class="chip ${ui.cat === 'all' ? 'on' : ''}" data-cat="all">全部</button>` +
+    cats.map(c => `<button class="chip ${ui.cat === c.id ? 'on' : ''}" data-cat="${c.id}">${c.emoji} ${esc(c.name)}</button>`).join('');
+  $('#catGrid').innerHTML = cats.map(c =>
+    `<button class="cat ${ui.formCat === c.id ? 'on' : ''}" data-cat-pick="${c.id}"><span class="e">${c.emoji}</span><span class="t">${esc(c.name)}</span></button>`).join('')
+    + `<button class="cat cat-new" data-act="new-cat"><span class="e">＋</span><span class="t">自定义</span></button>`;
+}
+
+/* ---------- 表单 ---------- */
+function setFormMode(mode){
+  ui.formMode = mode;
+  $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  $('#fixedBox').classList.toggle('hidden', mode !== 'fixed');
+  $('#paoBox').classList.toggle('hidden', mode !== 'pao');
+  /* 从「固定到期」切到「开封后」时，开封日期空着就默认今天，省一步 */
+  if(mode === 'pao' && !$('#fOpen').value) $('#fOpen').value = todayISO();
+  updatePreview();
+}
+function setFormCat(id){
+  ui.formCat = id;
+  $$('#catGrid .cat').forEach(b => b.classList.toggle('on', b.dataset.catPick === id));
+}
+function updatePreview(){
+  const box = $('#expPreview');
+  let e = '', open = false;
+  if(ui.formMode === 'fixed'){
+    e = $('#fExpiry').value;
+  }else{
+    const o = $('#fOpen').value, m = Number($('#fPao').value);
+    if(o && m > 0) e = addMonths(o, m);
+  }
+  if(!e){
+    box.className = 'preview';
+    box.textContent = ui.formMode === 'fixed' ? '选一下包装上的到期日 ✨' : '填开封日期，帮你算到期 ✨';
+    return;
+  }
+  const d = daysUntil(e);
+  if(d === null){
+    box.className = 'preview';
+    box.textContent = ui.formMode === 'fixed' ? '选一下包装上的到期日 ✨' : '填开封日期，帮你算到期 ✨';
+    return;
+  }
+  const st = d < 0 ? 'bad' : d <= 30 ? 'warn' : '';
+  box.className = 'preview ' + st;
+  box.innerHTML = `<span>${expiryOfText(e)}</span><b>${d < 0 ? '已过期' + (-d) + ' 天' : d === 0 ? '今天到期' : '还剩 ' + d + ' 天'}</b>`;
+}
+function expiryOfText(e){
+  const d = parseISO(e);
+  if(!d) return '未设置到期';
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 到期`;
+}
+
+function openForm(id){
+  ui.editingId = id || null;
+  const it = id ? store.items.find(i => i.id === id) : null;
+  $('#formTitle').textContent = it ? '编辑这件' : '添加一件';
+  $('#saveBtn').textContent = it ? '保存修改 💾' : '放进格子 ✨';
+
+  $('#fName').value = it ? it.name : '';
+  setFormCat(it ? it.category : ui.formCat);
+  setFormMode(it ? it.mode : 'fixed');
+  $('#fExpiry').value = it ? (it.expiryDate || '') : '';
+  $('#fOpen').value = it ? (it.openDate || '') : todayISO();
+  $('#fPao').value = it ? (it.paoMonths || 12) : 12;
+  $$('#paoChips .mini').forEach(b => b.classList.toggle('on', Number(b.dataset.pao) === Number($('#fPao').value)));
+  $('#fBrand').value = it ? (it.brand || '') : '';
+  $('#fSpec').value = it ? (it.spec || '') : '';
+  $('#fPlace').value = it ? (it.place || '') : '';
+  $('#fNote').value = it ? (it.note || '') : '';
+  ui.photos = it ? photosOf(it).slice(0, 6) : [];
+  renderPhoto();
+
+  /* 识别/编辑时品牌、规格这些「更多信息」已经填好了，就别藏着了 */
+  const more = $('#sheetForm details.more');
+  if(more){
+    const filled = !!(it && (it.brand || it.spec || it.place || it.note || (it.photos && it.photos.length)));
+    more.open = filled;
+    const sum = more.querySelector('summary');
+    if(sum) sum.textContent = filled ? '更多信息 · 品牌 / 规格 / 位置' : '更多信息（可选）';
+  }
+
+  const rem = it && it.remaining != null ? it.remaining : 100;
+  $('#fRemain').value = rem;
+  $('#remainTxt').textContent = rem + '%';
+  $$('#remainChips .mini').forEach(b => b.classList.toggle('on', Number(b.dataset.rem) === rem));
+
+  updatePreview();
+  openSheet($('#sheetForm'));
+  setTimeout(()=>{ if(!it) $('#fName').focus(); }, 320);
+}
+function renderPhoto(){
+  const box = $('#photoBox');
+  const ph = ui.photos || [];
+  if(!ph.length){
+    box.className = 'photo-box';
+    box.innerHTML = `<span class="ph-ic">📷</span><span>点这里拍照 / 选图（可多张）</span>`;
+    return;
+  }
+  box.className = 'ph-grid';
+  box.innerHTML = ph.map((p, i) => `<div class="ph-cell"><img src="${p}" alt=""><button class="del" data-act="del-photo" data-i="${i}">✕</button></div>`).join('')
+    + (ph.length < 6 ? `<button class="ph-add" data-act="add-photo">＋</button>` : '');
+}
+
+/* ---------- 保存 ---------- */
+function saveForm(){
+  const name = $('#fName').value.trim();
+  if(!name){ toast('先给它起个名字吧～'); $('#fName').focus(); return; }
+  const mode = ui.formMode;
+  let payload = {
+    name,
+    category: validCat(ui.formCat),
+    mode,
+    brand: $('#fBrand').value.trim(),
+    spec: $('#fSpec').value.trim(),
+    place: $('#fPlace').value.trim(),
+    note: $('#fNote').value.trim(),
+    photo: (ui.photos && ui.photos[0]) || null,
+    photos: (ui.photos || []).slice(0, 6),
+    remaining: Number($('#fRemain').value)
+  };
+  if(mode === 'fixed'){
+    const e = $('#fExpiry').value;
+    if(!e){ toast('选一下到期日期呀'); return; }
+    payload.expiryDate = e;
+    payload.openDate = '';
+    payload.paoMonths = null;
+  }else{
+    const o = $('#fOpen').value;
+    const m = Number($('#fPao').value);
+    if(!o){ toast('选一下开封日期呀'); return; }
+    if(!m || m < 1){ toast('填一下开封后能用几个月'); return; }
+    payload.openDate = o;
+    payload.paoMonths = m;
+    payload.expiryDate = '';
+  }
+
+  if(ui.editingId){
+    const i = store.items.findIndex(x => x.id === ui.editingId);
+    if(i > -1) store.items[i] = { ...store.items[i], ...payload };
+    toast('改好啦 ✅');
+  }else{
+    store.items.push({ id: newId(), status:'active', createdAt:new Date().toISOString(), ...payload });
+    toast('已放进格子 ✨');
+  }
+  if(save()){ closeSheets(); renderAll(); }
+}
+
+/* ---------- 详情 ---------- */
+/* 一件物品可以有 0~6 张照片；老数据只有单张 photo，这里统一成数组 */
+function photosOf(it){
+  if(!it) return [];
+  if(Array.isArray(it.photos) && it.photos.length) return it.photos;
+  return it.photo ? [it.photo] : [];
+}
+function openDetail(id){
+  const it = store.items.find(i => i.id === id);
+  if(!it) return;
+  ui.detailId = id;
+  const c = catOf(it.category);
+  const st = stateOf(it);
+  const d = leftOf(it);
+  const e = expiryOf(it);
+  const rem = it.remaining == null ? 100 : it.remaining;
+  const cls = st === 'bad' ? 'bad' : st === 'soon' ? 'warn' : '';
+  const daysHtml = d === null
+    ? `<div class="num">—</div><div class="lbl">没有设置到期日</div>`
+    : `<div class="num">${d < 0 ? -d : d}<small>天</small></div><div class="lbl">${d < 0 ? '已经过期' : d === 0 ? '今天到期' : '还能用'}</div>`;
+
+  const ph = photosOf(it);
+  $('#detailBody').innerHTML = `
+    <div class="d-top">
+      <div class="d-thumb" style="background:var(--cat-${c.id}-bg)">${ph[0]?`<img src="${ph[0]}">`:c.emoji}</div>
+      <div style="min-width:0">
+        <h2>${esc(it.name)}</h2>
+        <div class="d-tags">
+          <span class="tag">${c.emoji} ${c.name}</span>
+          ${(it.brand && !nameHasBrand(it.name, it.brand))?`<span class="tag">${esc(it.brand)}</span>`:''}
+          ${it.spec?`<span class="tag">${esc(it.spec)}</span>`:''}
+        </div>
+      </div>
+    </div>
+
+    ${ph.length > 1 ? `<div class="d-gallery-lbl">这件有 ${ph.length} 张照片，左右滑动看看</div>
+    <div class="d-gallery">${ph.map(p => `<img src="${p}" alt="">`).join('')}</div>` : ''}
+
+    <div class="d-days ${cls}">
+      <div>${daysHtml}</div>
+      <div class="date">${e ? `到期日<br>${e}` : '未设置'}</div>
+    </div>
+
+    ${st === 'bad' ? `<div class="exp-tip">这件已经过期 ${-d} 天，别再用了。点下面「🚮 已丢弃」把它收走，记录会留在「用完 / 丢弃」里，随时能恢复。</div>` : ''}
+
+    <div class="info-card">
+      <div class="irow"><span class="k">余量</span><span class="v">${rem}%</span></div>
+      ${it.place?`<div class="irow"><span class="k">放哪了</span><span class="v">${esc(it.place)}</span></div>`:''}
+      ${it.openDate?`<div class="irow"><span class="k">开封日期</span><span class="v">${it.openDate}（${it.paoMonths} 个月）</span></div>`:''}
+      <div class="irow"><span class="k">添加时间</span><span class="v">${String(it.createdAt||'').slice(0,10)}</span></div>
+      ${it.srcUrl?`<div class="irow"><span class="k">来源</span><span class="v"><a href="${esc(it.srcUrl)}" target="_blank" rel="noopener noreferrer" style="color:#9C86C9;text-decoration:underline">打开商品页 ↗</a></span></div>`:''}
+      ${it.note?`<div class="irow"><span class="k">备注</span><span class="v">${esc(it.note)}</span></div>`:''}
+    </div>
+
+    <div class="act-grid">
+      <button class="act" data-detail="edit">✏️ 编辑</button>
+      <button class="act" data-detail="copy">📦 再记一件</button>
+      ${st === 'bad'
+        ? `<button class="act discard" data-detail="discard">🚮 已丢弃</button>
+           <button class="act" data-detail="done">✅ 用完了</button>`
+        : `<button class="act" data-detail="done">✅ 用完了</button>
+           <button class="act" data-detail="discard">🚮 已丢弃</button>`}
+      <button class="act danger" data-detail="del">🗑 删除</button>
+    </div>
+    <div style="height:8px"></div>
+  `;
+  openSheet($('#sheetDetail'));
+}
+
+/* ---------- 备份 ---------- */
+function newId(){
+  return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+function exportData(){
+  if(!store.items.length){ toast('还没有可以备份的内容'); return; }
+  const data = JSON.stringify({ app:'格子巫', version:1, exportedAt:new Date().toISOString(), items:store.items }, null, 2);
+  const blob = new Blob([data], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `格子巫备份-${todayISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('备份文件已保存 📁');
+}
+
+async function importData(file){
+  try{
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const items = Array.isArray(data) ? data : data.items;
+    if(!Array.isArray(items) || !items.length) throw new Error('empty');
+    const clean = items.filter(i => i && i.name).map(i => ({
+      id: i.id || newId(),
+      name: String(i.name).slice(0,30),
+      category: allCats().some(c=>c.id===i.category) ? i.category : 'other',
+      mode: i.mode === 'pao' ? 'pao' : 'fixed',
+      expiryDate: i.expiryDate || '',
+      openDate: i.openDate || '',
+      paoMonths: i.paoMonths || null,
+      brand: i.brand || '', spec: i.spec || '', place: i.place || '', note: i.note || '',
+      srcUrl: typeof i.srcUrl === 'string' ? i.srcUrl.slice(0, 500) : '',
+      photo: typeof i.photo === 'string' && i.photo.startsWith('data:') ? i.photo : null,
+      photos: Array.isArray(i.photos) ? i.photos.filter(x => typeof x === 'string' && x.startsWith('data:')).slice(0,6) : [],
+      remaining: Number.isFinite(Number(i.remaining)) ? Number(i.remaining) : 100,
+      status: (i.status === 'done' || i.status === 'discarded') ? i.status : 'active',
+      createdAt: i.createdAt || new Date().toISOString(),
+      usedAt: i.usedAt || null,
+      discardedAt: i.discardedAt || null
+    }));
+    const has = store.items.length > 0;
+    const act = has
+      ? await dialog({ title:'导入备份', desc:`读到 ${clean.length} 件物品。合并到现有数据，还是全部覆盖？`, actions:[
+          { label:'合并导入', value:'merge', primary:true },
+          { label:'覆盖全部', value:'replace', danger:true },
+          { label:'取消', value:null }] })
+      : 'replace';
+    if(!act) return;
+    snapshot('before-import');
+    if(act === 'merge'){
+      /* 合并：同一件（id 相同）才算重复，更新它；其余一律新增。
+         备份里重复出现的 id 也不能互相覆盖 → 已用过的就重新分配 id。 */
+      const byId = new Map(store.items.map(i => [i.id, i]));
+      const taken = new Set(byId.keys());
+      let updated = 0, added = 0;
+      clean.forEach(i => {
+        const hit = byId.get(i.id);
+        if(hit){ byId.set(i.id, Object.assign({}, hit, i)); updated++; return; }
+        while(taken.has(i.id)) i.id = newId();
+        taken.add(i.id);
+        byId.set(i.id, i);
+        added++;
+      });
+      store.items = Array.from(byId.values());
+      save(); renderAll();
+      toast(updated ? `导入完成：新增 ${added} 件，更新 ${updated} 件 🎉` : `导入完成，新增 ${added} 件 🎉`);
+      return;
+    }
+    store.items = clean;
+    save(); renderAll();
+    toast(`导入完成，共 ${store.items.length} 件 🎉`);
+  }catch(e){
+    toast('文件读不出来，请选择「格子巫备份」的 JSON 文件');
+  }
+}
+
+/* ---------- 丢弃一件（过期后处理掉，记录保留在归档里） ---------- */
+async function discardItem(it){
+  if(!it) return;
+  const ok = await dialog({
+    title: '这件丢掉了？',
+    desc: `「${it.name}」会移到「用完 / 丢弃」里，不再出现在首页。记录和照片都留着，随时可以在「我的」→「用完 / 丢弃的格子」里恢复。`,
+    actions: [{ label:'已丢弃', value:true, primary:true }, { label:'再想想', value:false }]
+  });
+  if(!ok) return;
+  it.status = 'discarded';
+  it.discardedAt = new Date().toISOString();
+  if(it.remaining == null) it.remaining = 100;
+  save(); renderAll(); closeSheets(); renderArchive();
+  toast('已丢弃，收进「用完 / 丢弃」🗃️');
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target;
+
+  const chip = t.closest('.chip');
+  if(chip){ ui.cat = chip.dataset.cat; renderHome(); return; }
+
+  const stat = t.closest('.stat, [data-status]');
+  if(stat && stat.dataset.status){
+    const s = stat.dataset.status;
+    ui.status = (s === 'all' || ui.status === s) ? 'all' : s;
+    renderHome();
+    document.querySelector('.hero').scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+
+  const catPick = t.closest('[data-cat-pick]');
+  if(catPick){ setFormCat(catPick.dataset.catPick); return; }
+
+  const paoBtn = t.closest('[data-pao]');
+  if(paoBtn){
+    $('#fPao').value = paoBtn.dataset.pao;
+    $$('#paoChips .mini').forEach(b => b.classList.toggle('on', b === paoBtn));
+    updatePreview(); return;
+  }
+
+  const remBtn = t.closest('[data-rem]');
+  if(remBtn){
+    const v = Number(remBtn.dataset.rem);
+    $('#fRemain').value = v;
+    $('#remainTxt').textContent = v + '%';
+    $$('#remainChips .mini').forEach(b => b.classList.toggle('on', b === remBtn));
+    return;
+  }
+
+  const arcBtn = t.closest('[data-arc]');
+  if(arcBtn){
+    e.stopPropagation();
+    const it = store.items.find(i => i.id === arcBtn.dataset.id);
+    if(!it) return;
+    if(arcBtn.dataset.arc === 'restore'){
+      it.status = 'active'; it.usedAt = null; it.discardedAt = null; save(); renderAll(); renderArchive(); toast('已经放回格子 ✅');
+    }else{
+      const ok = await dialog({ title:'彻底删除？', desc:`「${it.name}」的记录会永久消失，不能恢复。`, actions:[{label:'删除', value:true, danger:true},{label:'算了', value:false}] });
+      if(ok){ snapshot('before-delete'); store.items = store.items.filter(i => i.id !== it.id); save(); renderAll(); renderArchive(); toast('删掉了'); }
+    }
+    return;
+  }
+
+  const dAct = t.closest('[data-detail]');
+  if(dAct){
+    const it = store.items.find(i => i.id === ui.detailId);
+    if(!it) return;
+    const a = dAct.dataset.detail;
+    if(a === 'edit'){ closeSheets(); setTimeout(()=>openForm(it.id), 240); }
+    if(a === 'copy'){
+      const nid = newId();
+      store.items.push({ ...it, id:nid, name:it.name + ' (新)', remaining:100, status:'active', createdAt:new Date().toISOString(), usedAt:null, discardedAt:null });
+      save(); renderAll(); closeSheets(); toast('又记了一件新的 📦');
+    }
+    if(a === 'done'){
+      it.status = 'done'; it.usedAt = new Date().toISOString(); it.remaining = 0;
+      save(); renderAll(); closeSheets(); toast('收进「用完了」啦 🍃');
+    }
+    if(a === 'discard'){ discardItem(it); }
+    if(a === 'del'){
+      const ok = await dialog({ title:'删除这件？', desc:`「${it.name}」会从格子里消失。`, actions:[{label:'删除', value:true, danger:true},{label:'再想想', value:false}] });
+      if(ok){ snapshot('before-delete'); store.items = store.items.filter(i => i.id !== it.id); save(); renderAll(); closeSheets(); toast('删掉了'); }
+    }
+    return;
+  }
+
+  const dbtn = t.closest('[data-discard]');
+  if(dbtn){ e.stopPropagation(); discardItem(store.items.find(i => i.id === dbtn.dataset.discard)); return; }
+
+  const card = t.closest('.card');
+  if(card){ openDetail(card.dataset.id); return; }
+
+  const act = t.closest('[data-act]');
+  if(act){
+    const a = act.dataset.act;
+    if(a === 'add') openForm();
+    if(a === 'new-cat') openCatModal('form');
+    if(a === 'go-mine'){ switchView('mine'); }
+    if(a === 'go-home'){ switchView('home'); }
+    if(a === 'close-sheet') closeSheets();
+    if(a === 'reset-filter'){ ui.cat='all'; ui.status='all'; ui.q=''; $('#q').value=''; $('#qClear').classList.remove('show'); renderHome(); }
+    if(a === 'open-archive'){ renderArchive(); openSheet($('#sheetArchive')); }
+    if(a === 'export') exportData();
+    if(a === 'compact') compactPhotos();
+    if(a === 'import') $('#importInput').click();
+    if(a === 'clear'){
+      const ok = await dialog({ title:'清空所有数据？', desc:'所有格子记录都会被删除。删之前会自动留一份快照，可以在「我的」里恢复；但建议还是先导出备份。', actions:[{label:'导出备份先', value:'backup', primary:true},{label:'确认清空', value:'yes', danger:true},{label:'取消', value:null}] });
+      if(ok === 'backup') exportData();
+      if(ok === 'yes'){ snapshot('before-clear'); store.items = []; save(); renderAll(); toast('格子已经清空了（可在「我的」恢复快照）'); }
+    }
+    if(a === 'install') doInstall();
+    if(a === 'restore-bk') restoreBackup();
+    if(a === 'toggle-ai') toggleAi();
+    if(a === 'save-ai-key') saveAiKey();
+    if(a === 'del-photo'){ const n = Number(ev.target.dataset.i || 0); (ui.photos || []).splice(n, 1); renderPhoto(); }
+    return;
+  }
+});
+
+$('#mask').onclick = closeSheets;
+$('#dlgMask').onclick = ev => { if(ev.target.id === 'dlgMask') closeDialog(); };
+$('#fabAdd').onclick = () => openSheet($('#sheetMenu'));
+$('#saveBtn').onclick = saveForm;
+
+$('#modeSeg').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-mode]');
+  if(b) setFormMode(b.dataset.mode);
+});
+$('#fExpiry').addEventListener('change', updatePreview);
+$('#fOpen').addEventListener('change', updatePreview);
+$('#fPao').addEventListener('input', updatePreview);
+$('#fRemain').addEventListener('input', ev => {
+  const v = Number(ev.target.value);
+  $('#remainTxt').textContent = v + '%';
+  $$('#remainChips .mini').forEach(b => b.classList.toggle('on', Number(b.dataset.rem) === v));
+});
+$('#photoBox').addEventListener('click', ev => {
+  if(ev.target.closest('[data-act="del-photo"]')) return;
+  if((ui.photos || []).length >= 6){ toast('一件最多 6 张照片啦'); return; }
+  $('#photoInput').click();
+});
+function makeThumb(file, max){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let out;
+      try{ out = compressCanvas(img, max || PHOTO_MAXDIM); }
+      catch(e){ URL.revokeObjectURL(url); reject(e); return; }
+      URL.revokeObjectURL(url);
+      resolve(out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('read fail')); };
+    img.src = url;
+  });
+}
+$('#photoInput').addEventListener('change', async ev => {
+  const files = Array.from(ev.target.files || []).filter(f => f.type.startsWith('image/'));
+  ev.target.value = '';
+  if(!files.length) return;
+  ui.photos = ui.photos || [];
+  for(const f of files){
+    if(ui.photos.length >= 6){ toast('一件最多 6 张照片啦'); break; }
+    try{ ui.photos.push(await makeThumb(f)); }catch(e){}
+  }
+  renderPhoto();
+});
+$('#importInput').addEventListener('change', ev => {
+  const f = ev.target.files && ev.target.files[0];
+  if(f) importData(f);
+  ev.target.value = '';
+});
+
+$('#q').addEventListener('input', ev => {
+  ui.q = ev.target.value.trim();
+  $('#qClear').classList.toggle('show', !!ui.q);
+  renderHome();
+});
+$('#qClear').onclick = () => { ui.q = ''; $('#q').value = ''; $('#qClear').classList.remove('show'); renderHome(); };
+$('#sortSel').addEventListener('change', ev => { ui.sort = ev.target.value; renderHome(); });
+
+/* ---------- 扫描事件 ---------- */
+document.addEventListener('click', async ev => {
+  const addOpt = ev.target.closest('[data-add]');
+  if(addOpt){
+    const how = addOpt.dataset.add;
+    closeSheets();
+    setTimeout(() => how === 'scan' ? openScan() : how === 'paste' ? openImport() : openForm(), 240);
+    return;
+  }
+  const del = ev.target.closest('[data-scan-del]');
+  if(del){
+    if(scan.running){ toast('正在识别，等一下再删'); return; }
+    scan.items.splice(Number(del.dataset.scanDel), 1);
+    renderScan(); return;
+  }
+  const rm = ev.target.closest('[data-scan-rm]');
+  if(rm){
+    if(scan.running){ toast('正在识别，等一下再删'); return; }
+    scan.items.splice(Number(rm.dataset.scanRm), 1);
+    renderScan(); return;
+  }
+  if(ev.target.closest('[data-scan-add]')){ scanAddTo = -1; $('#scanInput').click(); return; }
+  const addOne = ev.target.closest('[data-scan-addone]');
+  if(addOne){
+    scanAddTo = Number(addOne.dataset.scanAddone);
+    $('#scanInput').click();
+    return;
+  }
+  const goAi = ev.target.closest('[data-act="goto-ai"]');
+  if(goAi){
+    closeSheets();
+    setTimeout(() => {
+      switchView('mine');
+      const sec = document.getElementById('secAi');
+      if(sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => { const k = $('#aiKey'); if(k && !k.value) k.focus({ preventScroll: true }); }, 450);
+    }, 260);
+    return;
+  }
+  const mergeBtn = ev.target.closest('[data-scan-merge]');
+  if(mergeBtn){
+    if(scan.running){ toast('正在识别，等一下再合并'); return; }
+    mergeScanInto(Number(mergeBtn.dataset.scanMerge));
+    return;
+  }
+  const retryBtn = ev.target.closest('[data-scan-retry]');
+  if(retryBtn){
+    const it = scan.items[Number(retryBtn.dataset.scanRetry)];
+    if(it && !scan.running){ it.status = 'pending'; it.msg = ''; it.engine = ''; renderScan(); runRecognition(); }
+    return;
+  }
+  const rawBtn = ev.target.closest('[data-scan-raw]');
+  if(rawBtn){
+    const it = scan.items[Number(rawBtn.dataset.scanRaw)];
+    if(it){ it.showRaw = !it.showRaw; renderScan(); }
+    return;
+  }
+  const newCatBtn = ev.target.closest('[data-scan-newcat]');
+  if(newCatBtn){ openCatModal('scan', newCatBtn.dataset.scanNewcat); return; }
+  const catBtn = ev.target.closest('[data-scan-cat]');
+  if(catBtn){
+    const i = Number(catBtn.dataset.scanCat);
+    const it = scan.items[i];
+    if(!it) return;
+    it.cat = catBtn.dataset.val;
+    it.catManual = true;
+    catBtn.parentElement.querySelectorAll('.sr-cat').forEach(b => b.classList.toggle('on', b === catBtn));
+    return;
+  }
+});
+let scanAddTo = -1;   // ≥0 表示这次选的图是「加到第 N 件」上
+$('#scanInput').addEventListener('change', ev => {
+  if(scanAddTo >= 0){
+    const idx = scanAddTo; scanAddTo = -1;
+    appendScanPhotos(idx, ev.target.files);
+  }else{
+    handleScanFiles(ev.target.files);
+  }
+  ev.target.value = '';
+});
+$('#scanResults').addEventListener('input', ev => {
+  const el = ev.target.closest('[data-scan-name]');
+  if(el){
+    const it = scan.items[Number(el.dataset.scanName)];
+    if(!it) return;
+    it.name = el.value;
+    // 分类还没定（其他）且用户没手动选过 → 按名字自动纠正
+    if(it.cat === 'other' && !it.catManual && it.name.trim().length >= 2){
+      const g = guessCategory(it.name);
+      if(g !== 'other'){
+        it.cat = g;
+        const card = el.closest('.scan-res');
+        if(card) card.querySelectorAll('.sr-cat').forEach(b => b.classList.toggle('on', b.dataset.val === g));
+      }
+    }
+    return;
+  }
+  const bEl = ev.target.closest('[data-scan-brand]');
+  if(bEl){ const it = scan.items[Number(bEl.dataset.scanBrand)]; if(it) it.brand = bEl.value; return; }
+  const sEl = ev.target.closest('[data-scan-spec]');
+  if(sEl){ const it = scan.items[Number(sEl.dataset.scanSpec)]; if(it) it.spec = sEl.value; }
+});
+$('#scanResults').addEventListener('change', ev => {
+  const el = ev.target.closest('[data-scan-date]');
+  if(el){ const it = scan.items[Number(el.dataset.scanDate)]; if(it) it.expiry = el.value; }
+});
+$('#scanStart').onclick = () => {
+  scan.items.forEach(i => { if(i.status !== 'busy') i.status = 'pending'; });
+  renderScan();
+  runRecognition();
+};
+$('#scanSave').onclick = saveScan;
+$('#impSave').onclick = saveImport;
+
+$('#themePanel').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-theme-pick]');
+  if(!b) return;
+  applyTheme(b.dataset.themePick);
+  toast(`已换成「${THEMES[b.dataset.themePick]}」✨`);
+});
+
+/* ---------- 视图切换 ---------- */
+function switchView(v){
+  const home = v === 'home';
+  $('#viewHome').classList.toggle('hidden', !home);
+  $('#viewMine').classList.toggle('hidden', home);
+  $('#tabHome').classList.toggle('on', home);
+  $('#tabMine').classList.toggle('on', !home);
+  window.scrollTo({ top:0, behavior:'auto' });
+}
+$('#tabHome').onclick = () => switchView('home');
+$('#tabMine').onclick = () => switchView('mine');
+
+/* ---------- 安装 ---------- */
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', ev => {
+  ev.preventDefault();
+  installEvent = ev;
+});
+async function doInstall(){
+  if(installEvent){
+    installEvent.prompt();
+    const r = await installEvent.userChoice;
+    installEvent = null;
+    toast(r.outcome === 'accepted' ? '正在装到桌面…' : '随时可以在浏览器菜单里再添加');
+  }else{
+    await dialog({ title:'添加到手机桌面', desc:'安卓 Chrome / Edge：点右上角「⋮」→「添加到主屏幕」或「安装应用」。\n装好后从桌面打开，和 App 一样，没网也能用。', actions:[{label:'知道啦', value:true, primary:true}] });
+  }
+}
+
+/* ---------- 拍照智能录入 ---------- */
+/* AI 云端识别（DeepSeek，OpenAI 兼容格式）。Key 只存在手机本地，不写进代码 */
+const AI_STORE = 'gezipu.ai';
+/* 本开源版不含任何 API Key：默认本地识别，想要云端识别请在「我的」里填自己的 Key。 */
+const AI_DEFAULT = { on: false, key: '', builtin: false };
+const AI_PROMPT = `你是日用品包装识别助手。仔细看这张产品包装照片，只输出一个 JSON 对象，不要输出其他文字：
+{"name":"产品名称(不含品牌，中文优先，最多20字)","brand":"品牌名，认不出就空字符串","spec":"规格/净含量，如 50ml、30g，认不出就空字符串","expiry":"到期日期 YYYY-MM-DD，认不出就空字符串","category":"类目 id，从 __CATS__ 里选一个最贴近的，实在不确定填 other"}
+规则：
+- 到期日期以「限期使用日期/有效期至/EXP/最佳使用期/USE BY」为准；若包装上只有「生产日期+保质期N年/N个月」，请自己推算出到期日填入 expiry。
+- 年份一定是 20 开头的四位数；日期必须真实存在于日历中。
+- 看不清或不确定的字段一律填空字符串，严禁编造。`;
+
+/* 多张照片一批识别：让模型自己判断哪几张是同一件产品，直接分组 */
+const AI_PROMPT_BATCH = `你是日用品包装识别助手。这些照片是用户对 1 件或多件日用品包装拍的（同一件产品可能有多张不同角度/局部的照片）。仔细看全部照片后，只输出一个 JSON 对象，不要输出其他文字：
+{"products":[{"photos":[1],"name":"产品名称(不含品牌，中文优先，最多20字)","brand":"品牌名，认不出就空字符串","spec":"规格/净含量，如 50ml、30g，认不出就空字符串","expiry":"到期日期 YYYY-MM-DD，认不出就空字符串","category":"类目 id，从 __CATS__ 里选一个最贴近的，实在不确定填 other"}]}
+规则：
+- photos 是该产品对应的照片序号数组（从 1 开始）。判断为同一件产品的照片必须合并到同一个元素；确认是不同产品才分开。
+- 到期日期以「限期使用日期/有效期至/EXP/最佳使用期/USE BY」为准；若包装上只有「生产日期+保质期N年/N个月」，请自己推算出到期日填入 expiry。
+- 年份一定是 20 开头的四位数；日期必须真实存在于日历中。
+- 看不清或不确定的字段一律填空字符串，严禁编造。`;
+/* 把当前类目清单（含用户自定义）塞进提示词，AI 才能选到自定义类目 */
+function aiPrompt(base){
+  const list = allCats().map(c => `${c.id}(${c.name})`).join('、');
+  return base.replace(/__CATS__/g, list);
+}
+
+function aiCfg(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(AI_STORE) || '{}') || {}; }catch(e){ saved = {}; }
+  const cfg = { on: AI_DEFAULT.on, key: AI_DEFAULT.key, builtin: false };
+  if(saved.key){ cfg.key = saved.key; cfg.builtin = false; }        // 用户自己的 Key 优先
+  if(saved.on !== undefined) cfg.on = !!saved.on;                    // 用户关掉了就尊重
+  return cfg;
+}
+function saveAiCfg(p){
+  // 只在「用户自己的设置」上合并，默认不含任何 Key
+  let cur = {};
+  try{ cur = JSON.parse(localStorage.getItem(AI_STORE) || '{}') || {}; }catch(e){ cur = {}; }
+  const c = Object.assign(cur, p);
+  try{ localStorage.setItem(AI_STORE, JSON.stringify(c)); }catch(e){}
+  return c;
+}
+function cleanAiField(s, max){
+  let t = String(s || '').replace(/^["'「」\s]+|["'「」\s]+$/g, '').replace(/\s+/g, ' ').trim();
+  if(!t) return '';
+  if(/^(无|空|无数据|none|null|n\/a|na|-|—|未知)$/i.test(t)) return '';
+  if(/无法识别|看不清|不确定|未识别|未知产品|unknown|not\s*visible/i.test(t)) return '';
+  return t.slice(0, max || 24);
+}
+function parseAiJson(txt){
+  const m = String(txt || '').match(/\{[\s\S]*\}/);
+  if(!m) return null;
+  try{ return JSON.parse(m[0]); }catch(e){ return null; }
+}
+function pickAiContent(data){
+  const msg = (data && data.choices && data.choices[0] && data.choices[0].message) || {};
+  return String(msg.content || '') || String(msg.reasoning_content || '');
+}
+function normAiDate(s){
+  const t = String(s || '').trim();
+  let m = t.match(/(20\d{2})\s*[-\/年.]\s*(\d{1,2})\s*[-\/月.]\s*(\d{1,2})/);
+  if(m){
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if(d.getMonth() + 1 === +m[2] && d.getDate() === +m[3]) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  }
+  m = t.match(/\b(20\d{2})(\d{2})(\d{2})\b/);
+  if(m){
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if(d.getMonth() + 1 === +m[2] && d.getDate() === +m[3]) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  }
+  return '';
+}
+async function aiRecognize(dataUrl){
+  const cfg = aiCfg();
+  if(!cfg.on || !cfg.key) throw new Error('AI 未启用');
+  const models = ['deepseek-flash', 'deepseek-v4-flash-vision-exp'];
+  let lastErr = null;
+  for(const model of models){
+    try{
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(cfg.key).trim() },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: [
+            { type: 'text', text: aiPrompt(AI_PROMPT) },
+            { type: 'image_url', image_url: { url: dataUrl, detail: 'low' } }
+          ]}],
+          response_format: { type: 'json_object' },
+          temperature: 0.2, stream: false, max_tokens: 1200
+        })
+      });
+      if(!res.ok){
+        const body = await res.text().catch(() => '');
+        const err = new Error('HTTP ' + res.status);
+        err.status = res.status; err.body = body.slice(0, 150);
+        throw err;
+      }
+      const data = await res.json();
+      const txt = pickAiContent(data);
+      const parsed = parseAiJson(txt);
+      if(!parsed) throw new Error('返回内容无法解析');
+      return Object.assign({ model }, parsed);
+    }catch(e){
+      // 400 多半是模型名不认识，换下一个模型再试；其余（鉴权/欠费/断网/CORS）直接抛
+      if(e.status === 400 && model !== models[models.length - 1]){ lastErr = e; continue; }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('AI 识别失败');
+}
+/* 多张照片一次送进 AI：让它自己判断哪几张是同一件产品，顺便分组 */
+async function aiRecognizeBatch(dataUrls){
+  const cfg = aiCfg();
+  if(!cfg.on || !cfg.key) throw new Error('AI 未启用');
+  const models = ['deepseek-flash', 'deepseek-v4-flash-vision-exp'];
+  const content = [{ type: 'text', text: aiPrompt(AI_PROMPT_BATCH) }]
+    .concat(dataUrls.map(u => ({ type: 'image_url', image_url: { url: u, detail: 'low' } })));
+  let lastErr = null;
+  for(const model of models){
+    try{
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(cfg.key).trim() },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content }],
+          response_format: { type: 'json_object' },
+          temperature: 0.2, stream: false, max_tokens: 2000
+        })
+      });
+      if(!res.ok){
+        const body = await res.text().catch(() => '');
+        const err = new Error('HTTP ' + res.status);
+        err.status = res.status; err.body = body.slice(0, 150);
+        throw err;
+      }
+      const data = await res.json();
+      const txt = pickAiContent(data);
+      const parsed = parseAiJson(txt);
+      if(!parsed || !Array.isArray(parsed.products)) throw new Error('返回内容无法解析');
+      return { model, products: parsed.products };
+    }catch(e){
+      if(e.status === 400 && model !== models[models.length - 1]){ lastErr = e; continue; }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('AI 识别失败');
+}
+function aiErrText(e){
+  const s = String(e && e.message || e);
+  if(e && e.status === 402) return 'AI 账户余额不足，这次用本地识别';
+  if(e && e.status === 429) return 'AI 调用太频繁，这次用本地识别';
+  if(/Failed to fetch|NetworkError|load failed/i.test(s)) return '连不上 AI 服务，这次用本地识别';
+  return 'AI 识别出错了，这次用本地识别';
+}
+function toggleAi(){
+  const cfg = aiCfg();
+  if(!cfg.on && !cfg.key){
+    toast('先在下面粘贴并保存 API Key 再开启');
+    setTimeout(() => $('#aiKey').focus(), 350);
+    return;
+  }
+  saveAiCfg({ on: !cfg.on });
+  renderMine();
+  toast(cfg.on ? '已切回手机本地识别 📴' : 'AI 云端识别已开启 🤖');
+}
+function saveAiKey(){
+  const v = $('#aiKey').value.trim();
+  if(!v){ toast('先粘贴 Key 呀'); return; }
+  if(!v.startsWith('sk-')){ toast('DeepSeek 的 Key 一般以 sk- 开头，请检查一下'); return; }
+  saveAiCfg({ key: v, on: true });
+  $('#aiKey').value = '';
+  renderMine();
+  toast('Key 已保存到本机，AI 识别已开启 🤖');
+}
+
+/* ---------- 识别文本解析 ---------- */
+let scan = { items: [], running: false };
+let tessWorker = null, tessStarting = null;
+
+const CAT_KEYWORDS = {
+  medicine: ['药','胶囊','片剂','丸','感冒','维生','创可贴','消毒','酒精','碘伏','软膏','口服','颗粒','冲剂','退热','止咳','肠胃','退烧','止痛','消炎','眼药','钙片'],
+  wash: ['洗发','护发','沐浴','洗面','洁面','牙膏','漱口','香皂','肥皂','洗衣','洗手','沐浴露','发膜','护手','洗洁','洗碗','柔顺','衣物','清洁剂','消毒液','纸巾','湿巾'],
+  skin: ['精华','面霜','乳液','爽肤','面膜','眼霜','防晒','护肤','喷雾','水乳','身体乳','爽肤水','安瓶','面油','乳','手霜','润肤','保湿','洁颜','水杨酸'],
+  makeup: ['口红','唇','粉底','遮瑕','睫毛','眼影','腮红','卸妆','散粉','气垫','香水','眉粉','美妆','定妆','眼线','粉饼','修容','高光','甲油']
+};
+function guessCategory(text){
+  const t = String(text || '');
+  for(const id of ['medicine','wash','skin','makeup']){
+    if(CAT_KEYWORDS[id].some(k => t.includes(k))) return id;
+  }
+  return 'other';
+}
+const cjkCount = s => (String(s).match(/[\u4e00-\u9fff]/g) || []).length;
+
+function fileToCanvas(file, maxDim){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if(Math.max(w, h) > maxDim){
+        const k = maxDim / Math.max(w, h);
+        w = Math.round(w * k); h = Math.round(h * k);
+      }
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(cv);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('读不出这张图')); };
+    img.src = url;
+  });
+}
+function canvasToData(cv, maxDim, q){
+  if(Math.max(cv.width, cv.height) <= maxDim) return cv.toDataURL('image/jpeg', q);
+  const k = maxDim / Math.max(cv.width, cv.height);
+  const cv2 = document.createElement('canvas');
+  cv2.width = Math.round(cv.width * k); cv2.height = Math.round(cv.height * k);
+  cv2.getContext('2d').drawImage(cv, 0, 0, cv2.width, cv2.height);
+  return cv2.toDataURL('image/jpeg', q);
+}
+
+/* ---------- 照片压缩：按字符预算自适应，控制整体体量 ---------- */
+const PHOTO_MAXDIM = 400;     /* 照片长边上限（px）：列表最大只显示 90px，400 已留足余量 */
+const PHOTO_BUDGET = 24000;   /* 单张照片 dataURL 字符预算（约 18KB JPEG） */
+
+function whiteCv(src){
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, src.width || 1);
+  c.height = Math.max(1, src.height || 1);
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff';                      /* png 透明区转白，避免转 jpg 后发黑 */
+  g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(src, 0, 0);
+  return c;
+}
+function scaleCv(src, maxDim){
+  if(Math.max(src.width, src.height) <= maxDim) return src;
+  const k = maxDim / Math.max(src.width, src.height);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(src.width * k));
+  c.height = Math.max(1, Math.round(src.height * k));
+  const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+/* 先降质量，仍超标再降尺寸，直到落进预算；全都不达标就取最小的一张 */
+function compressCanvas(src, maxDim, budget){
+  maxDim = maxDim || PHOTO_MAXDIM;
+  budget = budget || PHOTO_BUDGET;
+  const base = whiteCv(src);
+  let best = '';
+  for(const dim of [1, 0.86, 0.74, 0.62, 0.52]){
+    const c = scaleCv(base, Math.round(maxDim * dim));
+    for(const q of [0.72, 0.64, 0.56, 0.48, 0.40]){
+      let s = '';
+      try{ s = c.toDataURL('image/jpeg', q); }catch(e){ continue; }
+      if(!s || s.length < 32) continue;
+      if(!best || s.length < best.length) best = s;
+      if(s.length <= budget) return s;
+    }
+  }
+  return best;
+}
+/* 已有的 dataURL 重新解码成 canvas（历史照片瘦身用） */
+function dataToCv(dataUrl){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(whiteCv(img));
+    img.onerror = () => reject(new Error('decode fail'));
+    img.src = dataUrl;
+  });
+}
+
+function loadScriptOnce(src){
+  return new Promise((resolve, reject) => {
+    if(document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('脚本加载失败'));
+    document.head.appendChild(s);
+  });
+}
+async function ensureOcr(){
+  if('TextDetector' in window) return 'native';
+  if(tessWorker) return 'tess';
+  if(!tessStarting){
+    tessStarting = (async () => {
+      await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+      tessWorker = await Tesseract.createWorker(['chi_sim', 'eng'], 1, {
+        logger: () => {}
+      });
+      return 'tess';
+    })();
+  }
+  return tessStarting;
+}
+
+/* --- 本地 OCR：图像预处理 + 多遍识别 --- */
+function preprocess(cv, opts){
+  const o = Object.assign({ scale: 1, binarize: false }, opts);
+  const w = Math.round(cv.width * o.scale), h = Math.round(cv.height * o.scale);
+  const c2 = document.createElement('canvas');
+  c2.width = w; c2.height = h;
+  const ctx = c2.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(cv, 0, 0, w, h);
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const hist = new Array(256).fill(0);
+  const total = w * h;
+  for(let i = 0; i < d.length; i += 4){
+    const g = (d[i] * 0.299 + d[i+1] * 0.587 + d[i+2] * 0.114) | 0;
+    d[i] = d[i+1] = d[i+2] = g;
+    hist[g]++;
+  }
+  if(o.binarize){
+    // Otsu 自适应阈值二值化
+    let sum = 0; for(let i = 0; i < 256; i++) sum += i * hist[i];
+    let sumB = 0, wB = 0, best = 0, thr = 128;
+    for(let i = 0; i < 256; i++){
+      wB += hist[i]; if(!wB) continue;
+      const wF = total - wB; if(!wF) break;
+      sumB += i * hist[i];
+      const mB = sumB / wB, mF = (sum - sumB) / wF;
+      const v = wB * wF * (mB - mF) * (mB - mF);
+      if(v > best){ best = v; thr = i; }
+    }
+    for(let i = 0; i < d.length; i += 4){
+      const g = d[i] > thr ? 255 : 0;
+      d[i] = d[i+1] = d[i+2] = g;
+    }
+  }else{
+    // 按 2% 分位做对比度拉伸，小字更清楚
+    let acc = 0, lo = 0, hi = 255;
+    for(let i = 0; i < 256; i++){ acc += hist[i]; if(acc > total * 0.02){ lo = i; break; } }
+    acc = 0;
+    for(let i = 255; i >= 0; i--){ acc += hist[i]; if(acc > total * 0.02){ hi = i; break; } }
+    const range = Math.max(24, hi - lo);
+    for(let i = 0; i < d.length; i += 4){
+      const g = Math.min(255, Math.max(0, (d[i] - lo) * 255 / range));
+      d[i] = d[i+1] = d[i+2] = g;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c2;
+}
+function linesFromResult(ret){
+  const out = [];
+  const blocks = ret && ret.data && ret.data.blocks;
+  if(Array.isArray(blocks)){
+    blocks.forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => {
+      const t = String(l.text || '').replace(/\s+/g, ' ').trim();
+      if(!t) return;
+      const bb = l.bbox || {};
+      out.push({ t, h: Math.max(0, (bb.y1 - bb.y0) | 0), y: Math.max(0, (bb.y0 || 0) | 0), conf: l.confidence != null ? l.confidence : 0 });
+    })));
+  }
+  if(!out.length && ret && ret.data && ret.data.text){
+    String(ret.data.text).split(/\n+/).forEach((t, i) => { t = t.trim(); if(t) out.push({ t, h: 0, y: i * 12, conf: 0 }); });
+  }
+  return out;
+}
+function lineQuality(lines){
+  const text = lines.map(l => l.t).join('\n');
+  let s = Math.min(60, cjkCount(text));
+  if(findExpiry(text).date) s += 40;
+  if(guessName(lines).name) s += 30;
+  return s;
+}
+async function tessLinesOf(cv){
+  const ret = await tessWorker.recognize(cv, {}, { text: true, blocks: true });
+  return linesFromResult(ret);
+}
+async function ocrLocalLines(cv){
+  const k = Math.min(2.2, 1800 / Math.max(cv.width, cv.height));
+  const gray = preprocess(cv, { scale: Math.max(1, k) });
+  let lines = await tessLinesOf(gray);
+  if(lineQuality(lines) >= 95) return lines;
+  try{
+    const bw = preprocess(cv, { scale: Math.max(1, k), binarize: true });
+    const lines2 = await tessLinesOf(bw);
+    if(lineQuality(lines2) > lineQuality(lines)) lines = lines2;
+    else{
+      const seen = new Set(lines.map(l => l.t));
+      lines2.forEach(l => { if(!seen.has(l.t)) lines.push(l); });
+    }
+  }catch(e){}
+  return lines;
+}
+
+/* --- 从识别文本里挑到期日（兼容 OCR 常见字符混淆） --- */
+function extractDates(text){
+  /* 日期归一化会把字母当数字纠错（O→0、S→5…），但同一套替换会毁掉关键字（BEST→BE5T）。
+     所以保留两份等长文本：norm 用来匹配日期，raw 用来判断上下文标签。 */
+  const raw = String(text || '');
+  const t = raw
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248))
+    .replace(/[OoQ]/g, '0').replace(/[Il|]/g, '1').replace(/[Zz]/g, '2').replace(/[Ss]/g, '5');
+  const out = [];
+  const seen = new Set();
+  const add = (y, mo, d, idx, len) => {
+    y = +y; mo = +mo;
+    if(y < 2000 || y > 2099 || mo < 1 || mo > 12) return;
+    d = +d;
+    if(!d || d < 1 || d > new Date(y, mo, 0).getDate()) d = new Date(y, mo, 0).getDate(); // 没有日 → 当月最后一天
+    const iso = `${y}-${pad(mo)}-${pad(d)}`;
+    if(seen.has(iso)) return;
+    seen.add(iso);
+    const ctx = raw.slice(Math.max(0, idx - 18), idx + len + 14);   // 用原文判断标签，别用被改坏的 norm
+    const labeled = /(到期|有效|限用|使用期|保质期至|有效期至|EXP|BEST|BB\b|USE\s*BY|VALID)/i.test(ctx) ? 'exp'
+      : /(生产|批号|MFG|PROD|MANU|出产|制造)/i.test(ctx) ? 'prod' : null;
+    out.push({ date: iso, labeled });
+  };
+  let m;
+  // 2027-05-01 / 2027.5.1 / 2027年5月1日 / 2027/05/01
+  const re1 = /(20\d{2})\s*[年.\/\-,]\s*(\d{1,2})\s*[月.\/\-,]\s*(\d{1,2})\s*日?/g;
+  while((m = re1.exec(t))) add(m[1], m[2], m[3], m.index, m[0].length);
+  // 20270501
+  const re2 = /\b(20\d{2})([01]\d)([0-3]\d)\b/g;
+  while((m = re2.exec(t))) add(m[1], m[2], m[3], m.index, m[0].length);
+  // 2027年5月（只到月 → 取月末）
+  const re3 = /(20\d{2})\s*[年.\/\-]\s*(\d{1,2})\s*月?(?!\s*[.\/\-,]?\s*\d)/g;
+  while((m = re3.exec(t))){
+    if(!out.some(o => o.date.startsWith(m[1] + '-' + pad(+m[2])))) add(m[1], m[2], 0, m.index, m[0].length);
+  }
+  return out;
+}
+/* 返回 {date, src}，src: exp=明确标注到期 calc=生产日期+保质期推算 guess=从一堆日期里猜 */
+function findExpiry(text){
+  const t = String(text || '');
+  const dates = extractDates(t);
+  const shelfM = t.match(/(?:保质期|有效期|使用期限|SHELF\s*LIFE)\s*[:：]?\s*(\d{1,3})\s*(年|个月|月|天)/i);
+  if(!dates.length) return { date: '', src: '' };
+  const exps = dates.filter(d => d.labeled === 'exp').map(d => d.date).sort();
+  if(exps.length) return { date: exps[exps.length - 1], src: 'exp' };
+  const prods = dates.filter(d => d.labeled === 'prod').map(d => d.date).sort();
+  if(shelfM && prods.length && shelfM[2] !== '天'){
+    const n = Number(shelfM[1]) * (shelfM[2] === '年' ? 12 : 1);
+    if(n > 0 && n <= 120) return { date: addMonths(prods[0], n), src: 'calc' };
+  }
+  const today = todayISO();
+  const future = dates.map(d => d.date).filter(d => d >= today).sort();
+  if(future.length) return { date: future[future.length - 1], src: 'guess' };
+  return { date: dates.map(d => d.date).sort().pop() || '', src: 'guess' };
+}
+function pickExpiry(text){ return findExpiry(text).date; }
+
+const NAME_HINTS = ['精华','面霜','乳液','爽肤水','化妆水','洁面','洗面奶','洗面乳','面膜','眼霜','防晒','隔离','粉底','气垫','口红','唇釉','散粉','卸妆','洗发','护发','沐浴','身体乳','牙膏','漱口','洗手','香皂','胶囊','片剂','含片','颗粒','口服液','软膏','喷雾','精油','原液','安瓶','眼影','腮红','睫毛','眉笔','香水','凝露','啫喱','冻干粉','发膜','护手霜','滴眼液','维生素','泡腾','栓','丸','贴','霜','露','膏','液','油','盐','洗洁精','洗洁','洗碗','湿巾','纸巾','柔顺','衣物'];
+const NAME_NOISE = /(净含量|规格|成分|批号|限期|有效期|保质期|生产日期|合格|卫生|许可|执行标准|地址|电话|邮编|网址|http|www\.|made|china|条码|扫码|关注|微信|抖音|有限公司|集团|发明专利|专利)/i;
+function cleanNameText(s){
+  return String(s || '')
+    .replace(/(净含量|规格|含量|容量)\s*[:：]?\s*[\d.]+\s*(g|ml|mL|克|毫升|片|粒|袋|支|枚)/gi, '')
+    .replace(/[（(][^)）]*(含量|规格|装|型|升级|新)[^)）]*[)）]/g, '')
+    .replace(/\s+/g, '')
+    .trim();
+}
+/* ---- 名字质量闸门：OCR 噪声（>——、LJ、单个符号）一律丢弃，宁可不填也不写错 ---- */
+function nameLooksReal(t){
+  const s = String(t || '').trim();
+  if(s.length < 2 || s.length > 22) return false;
+  const cjk = cjkCount(s);
+  const latin = (s.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+  const digits = (s.match(/\d/g) || []).length;
+  const junk = (s.match(/[^\u4e00-\u9fffA-Za-zÀ-ÿ0-9\s·%().+\-&/]/g) || []).length;
+  if(junk) return false;                          // 含 > — » | 之类符号，几乎都是噪声
+  if(digits > s.length * 0.4) return false;       // 纯数字/规格
+  if(cjk >= 2) return true;                       // 至少两个汉字
+  if(cjk >= 1 && latin >= 2) return true;         // 中英混排
+  return latin >= 4;                              // 纯外文名至少 4 个字母
+}
+/* 常见品牌（本地识别兜底用；AI 识别不依赖这张表） */
+const KNOWN_BRANDS = ['卡诗','兰蔻','雅诗兰黛','欧莱雅','资生堂','海蓝之谜','修丽可','理肤泉','雅漾','薇诺娜','玉泽','珂润','芙丽芳丝','丝塔芙','多芬','潘婷','海飞丝','清扬','舒肤佳','沙宣','施华蔻','科颜氏','倩碧','娇韵诗','悦木之源','碧欧泉','植村秀','雪花秀','黛珂','茵芙莎','毛戈平','花西子','完美日记','橘朵','珀莱雅','自然堂','百雀羚','相宜本草','大宝','六神','云南白药','同仁堂','感康','快克','芬必得','连花清瘟','马应龙','999','滴露','威露士','高露洁','佳洁士','李施德林','蓝月亮','汰渍','奥妙','护舒宝','苏菲','KERASTASE','LANCOME','ESTEE LAUDER','SK-II','OLAY','NIVEA','DOVE','PANTENE','HEAD & SHOULDERS','LOREAL','SUNSILK','COLGATE','SAFEGUARD','CETAPHIL','LA ROCHE-POSAY','VICHY','AVENE','BIODERMA','CLINIQUE','SHISEIDO','DIOR','CHANEL','YSL','NARS','ANESSA','BIORE','KOSE','CANMAKE','MUJI'];
+const BRAND_STOP = /^(paris|tokyo|london|new york|made in china|china|france|usa|japan|korea|italy|net wt.*|spf.*|pa\+*|exp.*|mfg.*|batch.*|lot.*|www\..*|tel.*|ingredients.*)$/i;
+function pickBrand(lines){
+  const raw = lines.map(l => String(l.t || ''));
+  const flat = raw.join(' ').replace(/[\s·.\-]/g, '').toUpperCase();
+  // 1) 品牌词典命中（取最长的那个）
+  const hit = KNOWN_BRANDS
+    .filter(b => { const k = b.replace(/[\s·.\-]/g, '').toUpperCase(); return k.length >= 2 && flat.includes(k); })
+    .sort((a, b) => b.length - a.length)[0];
+  if(hit) return hit;
+  // 2) OCR 噪声里拉丁字母串极不可靠（曾把 IPRERRIBETFHa 当品牌）→ 只保留词典命中
+  return '';
+}
+function guessName(lines){
+  const cands = lines.map(l => {
+    const t = cleanNameText(l.t);
+    return { t, h: l.h || 0, y: l.y || 0, conf: l.conf || 0 };
+  })
+  .filter(l => l.t.length >= 2 && l.t.length <= 24)
+  .filter(l => !/^[\d\s.\/\-年月日]+$/.test(l.t))
+  .filter(l => !/\d{6,}/.test(l.t))
+  .filter(l => !NAME_NOISE.test(l.t))
+  .filter(l => nameLooksReal(l.t));
+  const brand = pickBrand(lines);
+  if(!cands.length) return { name: '', brand };
+  const maxY = Math.max(...cands.map(c => c.y), 1);
+  const scored = cands.map(c => {
+    let s = 0;
+    const cjk = cjkCount(c.t);
+    s += Math.min(16, cjk * 2.2);
+    if(c.h) s += Math.min(12, c.h / 5);
+    if(c.conf) s += Math.min(8, c.conf / 14);
+    if(NAME_HINTS.some(k => c.t.includes(k))) s += 14;
+    if(c.y <= maxY * 0.55) s += 5;
+    if(/^[A-Za-z0-9.\-·&\s]+$/.test(c.t)) s -= 12;
+    if(c.t.length >= 4 && c.t.length <= 14) s += 4;
+    if(c.t.length > 22) s -= 5;
+    // 品牌本身不当产品名
+    if(brand && c.t.replace(/\s+/g, '').toUpperCase() === brand.replace(/\s+/g, '').toUpperCase()) s -= 25;
+    return Object.assign(c, { s });
+  }).sort((a, b) => b.s - a.s);
+  // 品牌只信「品牌词典」这一条可靠来源；其余一律留空，交给 AI 或用户手填
+  return { name: scored[0].t.slice(0, 24), brand };
+}
+
+/* --- 扫描 UI --- */
+const SCAN_ST = { pending: ['排队中', ''], busy: ['识别中…', ''], done: ['已识别 ✓', 'done'], fail: ['没认出来，请手填', 'fail'] };
+function kLabel(it, i){
+  const badge = it.engine === 'ai'
+    ? '<span class="ai-badge">AI</span>'
+    : it.engine === 'local'
+      ? '<span class="ai-badge" style="background:var(--pink-soft);color:var(--muted)">本地</span>'
+      : '';
+  return `第 ${i + 1} 件 · ${SCAN_ST[it.status][0]}${badge}`;
+}
+function openScan(){
+  scan = { items: [], running: false };
+  const c = aiCfg();
+  $('#aiBanner').classList.toggle('hidden', !!(c.on && c.key));
+  $('#scanHint').innerHTML = c.on && c.key
+    ? `📷 一次可以拍/选<b>多件物品</b>；同一件物品的不同角度也能多拍几张，AI 会自己判断哪几张是同一件。<br>已开启 <b>AI 云端识别</b>：照片会上传到 DeepSeek 识别，更准；断网时自动改用本地识别。`
+    : `📷 一次可以拍/选<b>多件物品</b>；同一件物品的不同角度也能多拍几张（点结果卡里的「＋ 加图」，或用「并入上一件」合并）。<br>识别在手机本地完成，照片不会上传；想更准可在「我的」里开启 AI 识别。`;
+  renderScan();
+  openSheet($('#sheetScan'));
+}
+function renderScan(){
+  // 照片格
+  const box = $('#scanPhotos');
+  box.innerHTML = scan.items.map((it, i) => `
+    <div class="scan-ph">
+      <img src="${it.img}" alt="">
+      <button class="x" data-scan-del="${i}">✕</button>
+      <span class="st ${SCAN_ST[it.status][1]}" id="st-${i}">${SCAN_ST[it.status][0]}</span>
+      ${(it.photos || []).length > 1 ? `<span class="ph-n">📷${it.photos.length}</span>` : ''}
+    </div>`).join('') + `
+    <button class="scan-add" data-scan-add><span class="si">📷</span><span>拍照 / 选图</span></button>`;
+
+  // 结果卡
+  const res = $('#scanResults');
+  if(!scan.items.length){
+    res.innerHTML = `<div class="scan-empty"><span class="big">🧾</span>选好照片后，会自动逐张识别<br>名字、到期日都能改</div>`;
+  }else{
+    res.innerHTML = scan.items.map((it, i) => `
+      <div class="scan-res">
+        <div class="sr-top">
+          <div class="sr-ph">
+            <img class="sr-thumb" src="${it.img}" alt="">
+            ${(it.photos || []).length > 1 ? `<span class="sr-phn">${it.photos.length} 张</span>` : ''}
+          </div>
+          <div class="sr-title">
+            <span class="k">${kLabel(it, i)}</span>
+            <input class="field" id="sr-name-${i}" placeholder="产品名称（可手改）" maxlength="30" value="${esc(it.name)}" data-scan-name="${i}" style="margin-top:5px">
+            <div style="display:flex;gap:6px;margin-top:5px">
+              <input class="field" id="sr-brand-${i}" placeholder="品牌" maxlength="12" value="${esc(it.brand || '')}" data-scan-brand="${i}" style="flex:1.6;font-size:12px;padding:7px 11px">
+              <input class="field" id="sr-spec-${i}" placeholder="规格" maxlength="14" value="${esc(it.spec || '')}" data-scan-spec="${i}" style="flex:1;font-size:12px;padding:7px 11px">
+            </div>
+          </div>
+          <button class="sr-rm" data-scan-rm="${i}">✕</button>
+        </div>
+        <div class="sr-cats">${allCats().map(c => `<button class="sr-cat ${it.cat === c.id ? 'on' : ''}" data-scan-cat="${i}" data-val="${c.id}">${c.emoji} ${c.name}</button>`).join('')}<button class="sr-cat" data-scan-newcat="${i}">＋</button></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:9px">
+          <span style="font-size:11px;color:#C4B4AD;flex:0 0 auto">到期日</span>
+          <input class="field" type="date" readonly id="sr-date-${i}" value="${esc(it.expiry)}" data-scan-date="${i}" style="flex:1;padding:9px 12px">
+        </div>
+        <div class="sr-tools">
+          <button data-scan-retry="${i}">↻ 重新识别</button>
+          <button data-scan-addone="${i}">＋ 加图</button>
+          ${i > 0 ? `<button data-scan-merge="${i}">⇧ 并入上一件</button>` : ''}
+          ${it.raw ? `<button data-scan-raw="${i}">${it.showRaw ? '收起文字' : '看识别到的文字'}</button>` : ''}
+        </div>
+        ${it.showRaw && it.raw ? `<pre class="sr-raw">${esc(it.raw)}</pre>` : ''}
+        <div style="font-size:10.5px;color:#C4B4AD;margin:6px 4px 0">${it.msg || '开封后月数等信息，保存后可在详情里补充'}</div>
+      </div>`).join('');
+  }
+
+  // 状态行 & 按钮
+  const n = scan.items.length;
+  const totalPh = scan.items.reduce((a, i) => a + (i.photos || []).length, 0);
+  const doneN = scan.items.filter(i => i.status === 'done').length;
+  $('#scanState').textContent = scan.running
+    ? `正在识别 ${scan.items.findIndex(i => i.status === 'busy') + 1 || ''}/${n} 件…`
+    : n === 0 ? '还没有照片' : `${totalPh} 张照片 → ${n} 件，识别成功 ${doneN} 件`;
+  $('#scanStart').classList.toggle('hidden', n === 0 || scan.running);
+  $('#scanStart').disabled = scan.running;
+  const ok = scan.items.filter(i => i.name.trim()).length;
+  $('#scanSave').disabled = ok === 0;
+  $('#scanSave').textContent = ok ? `保存 ${ok} 件到格子 🌟` : '保存到格子（先填名字）';
+}
+function updateScanItem(i){
+  const it = scan.items[i];
+  if(!it) return;
+  const st = $(`#st-${i}`);
+  if(st){ st.textContent = SCAN_ST[it.status][0] + ((it.photos || []).length > 1 ? '' : ''); st.className = `st ${SCAN_ST[it.status][1]}`; }
+  const nameEl = $(`#sr-name-${i}`);
+  if(nameEl && document.activeElement !== nameEl && it.name) nameEl.value = it.name;
+  const brandEl = $(`#sr-brand-${i}`);
+  if(brandEl && document.activeElement !== brandEl) brandEl.value = it.brand || '';
+  const specEl = $(`#sr-spec-${i}`);
+  if(specEl && document.activeElement !== specEl) specEl.value = it.spec || '';
+  const dateEl = $(`#sr-date-${i}`);
+  if(dateEl && document.activeElement !== dateEl) dateEl.value = it.expiry || '';
+  const kEl = $(`#sr-name-${i}`)?.closest('.sr-title')?.querySelector('.k');
+  if(kEl) kEl.innerHTML = kLabel(it, i);
+}
+/* 手动把第 i 件并入上一件（本地识别时自己合并同件产品） */
+function mergeScanInto(i){
+  const cur = scan.items[i], prev = scan.items[i - 1];
+  if(!cur || !prev) return;
+  if(!prev.name) prev.name = cur.name;
+  if(!prev.expiry) prev.expiry = cur.expiry;
+  if(!prev.brand) prev.brand = cur.brand;
+  if(prev.cat === 'other' && cur.cat !== 'other') prev.cat = cur.cat;
+  prev.photos = [].concat(prev.photos || [], cur.photos || []).slice(0, 6);
+  prev.img = prev.photos[0] || prev.img;
+  prev.raw = prev.raw || cur.raw;
+  prev.engine = prev.engine || cur.engine;
+  prev.status = prev.name ? 'done' : prev.status;
+  if(prev.status === 'fail' && prev.name) prev.status = 'done';
+  prev.msg = `已和第 ${i + 1} 件合并（共 ${prev.photos.length} 张照片）`;
+  scan.items.splice(i, 1);
+  renderScan();
+}
+async function handleScanFiles(fileList){
+  const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+  if(!files.length) return;
+  for(const f of files){
+    try{
+      const cv = await fileToCanvas(f, 1200);
+      const thumb = compressCanvas(cv);
+      scan.items.push({
+        canvas: cv,
+        img: thumb,
+        photos: [thumb],
+        status: 'pending', name: '', brand: '', spec: '', cat: 'other', expiry: '', msg: ''
+      });
+    }catch(e){ toast('有一张图读不出来，跳过了'); }
+  }
+  renderScan();
+  if(!scan.running) runRecognition();
+}
+/* 给已有的某一件追加照片（同一件产品的不同角度） */
+async function appendScanPhotos(idx, fileList){
+  const it = scan.items[idx];
+  if(!it) return;
+  const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+  if(!files.length) return;
+  for(const f of files){
+    try{
+      const cv = await fileToCanvas(f, 1200);
+      it.photos = it.photos || [];
+      if(it.photos.length >= 6){ toast('一件最多放 6 张照片啦'); break; }
+      it.photos.push(compressCanvas(cv));
+      it.canvas = cv; it.img = it.photos[0];
+    }catch(e){ toast('这张图读不出来'); }
+  }
+  it.msg = `已加到这件（共 ${(it.photos || []).length} 张照片）`;
+  renderScan();
+}
+async function runRecognition(){
+  if(scan.running || !scan.items.length) return;
+  scan.running = true;
+  renderScan();
+  const cfg = aiCfg();
+  const useAI = cfg.on && !!cfg.key;
+
+  /* ---- 1. AI：全部照片一次送出，让它判断哪几张是同一件 ---- */
+  if(useAI){
+    const pend = scan.items.map((it, i) => ({ it, i })).filter(x => x.it.status === 'pending');
+    if(pend.length){
+      $('#scanState').textContent = `AI 正在看这 ${pend.length} 张照片…`;
+      pend.forEach(x => { x.it.status = 'busy'; x.it.msg = 'AI 识别中…'; });
+      renderScan();
+      try{
+        const shots = pend.map(x => canvasToData(x.it.canvas, 900, 0.82));
+        const r = await aiRecognizeBatch(shots);
+        applyAiGroups(r.products, pend);
+      }catch(e){
+        console.warn('ai batch fail', e);
+        const t = aiErrText(e);
+        pend.forEach(x => { if(x.it.status === 'busy'){ x.it.status = 'pending'; x.it.aiErr = t; } });
+      }
+      renderScan();
+    }
+  }
+
+  /* ---- 2. 本地兜底：AI 没开启 / 失败 / 没认出的照片，逐张识别 ---- */
+  for(let i = 0; i < scan.items.length; i++){
+    const it = scan.items[i];
+    if(it.status !== 'pending') continue;
+    it.status = 'busy'; if(!it.aiErr) it.msg = '';
+    updateScanItem(i);
+    $('#scanState').textContent = `正在本地识别第 ${i + 1}/${scan.items.length} 张…`;
+    try{
+      let lines = [];
+      if(detectorOK()){
+        const res = await new TextDetector().detect(it.canvas);
+        lines = res.map(r => ({ t: r.rawValue, h: r.boundingBox ? r.boundingBox.height : 0, y: r.boundingBox ? r.boundingBox.top : 0, conf: 0 }));
+      }else{
+        await ensureOcr();   // 初始化本地 OCR 引擎（首次需下载语料）
+        lines = await ocrLocalLines(it.canvas);
+      }
+      const text = lines.map(l => l.t).join('\n');
+      it.raw = text.slice(0, 600);
+      const fx = findExpiry(text);
+      it.expiry = fx.date; it.expirySrc = fx.src;
+      const g = guessName(lines);
+      it.brand = g.brand || '';
+      it.name = withBrand(it.brand, g.name);
+      it.cat = guessCategory(text + ' ' + it.name + ' ' + it.brand);
+      it.engine = 'local';
+      it.status = it.name ? 'done' : 'fail';
+      if(!it.name) it.msg = it.brand ? `没认出产品名（品牌认到「${it.brand}」），手动填一下～` : '没认出产品名，手动填一下～';
+      else if(!it.expiry) it.msg = '没认出到期日，日期栏手动选一下～';
+      else if(fx.src === 'guess') it.msg = '识别到 ' + it.expiry + '，请核对它是不是到期日';
+      else it.msg = '本地识别完成，可修改';
+      if(it.aiErr) it.msg = it.msg + ' · ' + it.aiErr;
+    }catch(e){
+      console.warn('ocr fail', e);
+      it.status = 'fail'; it.msg = (it.aiErr ? it.aiErr + '；' : '') + '这张没识别成功，手动填写即可';
+    }
+    updateScanItem(i);
+  }
+  scan.running = false;
+  renderScan();
+  /* 识别途中用户又加了照片：这些还停在 pending，接着跑一轮，别让它们一直晾着 */
+  if(scan.items.some(i => i.status === 'pending')) setTimeout(runRecognition, 120);
+}
+
+/* 把 AI 的分组结果落成格子：同一件产品的多张照片合成一条记录 */
+function applyAiGroups(groups, pend){
+  const used = new Set();
+  const kill = [];
+  for(const g of (groups || [])){
+    const idxs = (Array.isArray(g.photos) ? g.photos : []).map(n => Number(n) - 1);
+    const members = idxs.map(n => pend[n]).filter(Boolean).filter(x => !used.has(x.i)).sort((a, b) => a.i - b.i);
+    if(!members.length) continue;
+    members.forEach(x => used.add(x.i));
+    const it = members[0].it;
+    it.brand = cleanAiField(g.brand, 16);
+    it.name = withBrand(it.brand, cleanAiField(g.name, 24));
+    it.spec = cleanAiField(g.spec, 14);
+    it.expiry = normAiDate(g.expiry);
+    it.cat = allCats().some(c => c.id === g.category) ? g.category : guessCategory(it.name + ' ' + it.brand);
+    // 同一件的所有照片都挂到这一件上（最多存 6 张，避免占太多空间）
+    it.photos = members.flatMap(m => m.it.photos || []).slice(0, 6);
+    it.img = it.photos[0] || it.img;
+    it.engine = 'ai'; it.raw = ''; it.aiErr = '';
+    it.status = it.name ? 'done' : 'fail';
+    it.msg = members.length > 1
+      ? `这 ${members.length} 张照片是同一件，已合成一件 ✧` + (!it.name ? '（名字没认出，手动填一下）' : !it.expiry ? '（到期日没认出，手动选一下）' : '')
+      : (!it.name ? 'AI 也没认出名字，手动填一下～' : !it.expiry ? 'AI 没认出到期日，日期栏手动选一下～' : 'AI 识别完成，可修改');
+    members.slice(1).forEach(m => kill.push(m.i));
+  }
+  kill.sort((a, b) => b - a).forEach(i => scan.items.splice(i, 1));
+  scan.items.forEach(it => {
+    if(it.status === 'busy'){ it.status = 'pending'; it.aiErr = 'AI 没认出这张'; }
+  });
+}
+function detectorOK(){ return 'TextDetector' in window; }
+function saveScan(){
+  const valid = scan.items.filter(i => i.name.trim());
+  if(!valid.length){ toast('至少给一件填上名字呀'); return; }
+  valid.forEach(it => {
+    const photos = (it.photos && it.photos.length ? it.photos : (it.img ? [it.img] : [])).slice(0, 6);
+    store.items.push({
+      id: newId(),
+      name: it.name.trim(),
+      category: validCat(it.cat),
+      mode: 'fixed',
+      expiryDate: it.expiry || '',
+      openDate: '', paoMonths: null,
+      brand: String(it.brand || '').trim(),
+      spec: String(it.spec || '').trim(),
+      place: '', note: '',
+      photo: photos[0] || null, photoFull: photos[0] || null,
+      photos,
+      remaining: 100, status: 'active',
+      createdAt: new Date().toISOString(), usedAt: null
+    });
+  });
+  if(save()){
+    closeSheets();
+    renderAll();
+    toast(`一次放进 ${valid.length} 件 ✨`);
+  }
+}
+
+/* ---------- 链接 / 文字导入 ----------
+   支持粘贴：商品页链接 / App 分享文案 / 一段产品介绍。
+   流程：切块 →（有链接就尽力抓网页正文）→ AI 抽取 → 原文校验防编造 → 可编辑 → 入库。
+   校验原则：品牌、规格、名称必须能在原文里找到依据，否则不采用。 */
+let IMP = { items: [], running: false, engine: 'local' };
+const IMP_MAX_BLOCKS = 5;
+
+const normKey = s => String(s == null ? '' : s).toLowerCase().replace(/[\s\-_·•&.'’"「」]/g, '');
+/* 这个值在原文里能找到吗（忽略空格/连字符/引号） */
+function inSource(src, val){
+  const v = normKey(val);
+  return !!v && normKey(src).includes(v);
+}
+function numOf(s){ const m = String(s || '').match(/\d+(?:\.\d+)?/); return m ? m[0] : ''; }
+/* 两个字符串的二元字重叠比例：判断 AI 概括出来的词有没有原文依据 */
+function overlap2(a, b){
+  const A = normKey(a), B = normKey(b);
+  if(A.length < 2 || B.length < 2) return 0;
+  let hit = 0;
+  for(let i = 0; i < A.length - 1; i++){
+    if(B.indexOf(A.slice(i, i + 2)) > -1) hit++;
+  }
+  return hit / (A.length - 1);
+}
+/* 产品名默认展示为「品牌 + 产品名」；名字里已经带品牌就不重复拼 */
+function nameHasBrand(name, brand){
+  const b = normKey(brand), n = normKey(name);
+  return !!b && !!n && n.indexOf(b) > -1;
+}
+function withBrand(brand, name){
+  const b = String(brand || '').trim(), n = String(name || '').trim();
+  if(!b || !n || nameHasBrand(n, b)) return n;
+  return (b + ' ' + n).slice(0, 30);
+}
+function shortUrl(u){
+  const s = String(u || '').replace(/^https?:\/\//, '');
+  return s.length > 46 ? s.slice(0, 44) + '…' : s;
+}
+function pickUrls(t){
+  const out = [];
+  const re = /https?:\/\/[^\s，。；、"'”’）)】\]]+/gi;
+  let m;
+  while((m = re.exec(String(t || ''))) && out.length < 8) out.push(m[0]);
+  return out;
+}
+/* 把粘贴内容切成若干「候选产品」块：多条链接各占一行时按行拆，否则整体一块 */
+function splitImportBlocks(raw){
+  const text = String(raw || '').trim();
+  if(!text) return [];
+  const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const urlLines = lines.filter(l => /https?:\/\//i.test(l));
+  let blocks;
+  if(urlLines.length > 1){
+    blocks = urlLines.map(l => ({ url: pickUrls(l)[0] || '', text: l }));
+  }else{
+    blocks = [{ url: pickUrls(text)[0] || '', text: text.slice(0, 1000) }];
+  }
+  return blocks.slice(0, IMP_MAX_BLOCKS);
+}
+/* 从原文里摘出产品名：去掉链接、价格、方括号标签、规格日期和营销词，再按「像不像产品名」挑一句 */
+function nameScore(t){
+  let s = 0;
+  if(t.length >= 3) s += 2;
+  if(t.length >= 4 && t.length <= 18) s += 2;
+  if(t.length > 24) s -= 4;
+  if(/[\u4e00-\u9fa5]/.test(t)) s += 2;
+  if(NAME_HINTS.some(w => t.indexOf(w) > -1)) s += 4;
+  if(/^\d/.test(t) || /\d{4}/.test(t)) s -= 2;
+  if(/(的|用|了|着)$/.test(t)) s -= 3;          // 「洗碗用的」这类描述句不像名字
+  return s;
+}
+function guessNameFromText(t){
+  const s = String(t || '')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/[【\[][^】\]]{0,24}[】\]]/g, ' ')
+    .replace(/#[^#\n]{1,30}#/g, ' ')
+    .replace(/[¥￥]\s*\d+(?:\.\d+)?/g, ' ')
+    .replace(/\d+(?:\.\d+)?\s*(?:ml|毫升|kg|千克|g|克|l|升|片|粒|支|枚|包|袋|瓶|罐|抽|对)(?![a-z])/gi, ' ')
+    .replace(/保质期\s*\d+\s*(?:年|个月|月|天)/g, ' ')
+    .replace(/\b20\d{2}\s*[-/年.]\s*\d{1,2}\s*(?:[-/月.]\s*\d{1,2}\s*日?)?/g, ' ')
+    .replace(/(到期|限用|有效期|生产日期|开封后|未开封)/g, ' ')
+    .replace(/(官方旗舰店|旗舰店|官方|正品|包邮|现货|限时|特价|自营|专柜|秒杀|新品|买一送一|赠品|促销|折扣|优惠|券后|下单|立即|领取|整箱|套装|组合装|进口|国产)/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  if(!s) return '';
+  const tokens = s.split(/[\s|｜，,。.；;、·•\n\/\\]+/)
+    .map(x => x.trim())
+    .map(x => x.replace(/^(?:的|了|是|这|那|个|款|瓶|盒|支|包|袋|罐|只|条|件)+/, '').trim())
+    .filter(x => x.length >= 2);
+  if(tokens.length){
+    const best = tokens.slice().sort((a, b) => nameScore(b) - nameScore(a) || b.length - a.length)[0];
+    if(nameScore(best) > 0) return best.slice(0, 30);
+  }
+  // 全都不像名字：整段截断，至少在空格处断开
+  const cut = s.slice(0, 30);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 6 ? cut.slice(0, sp) : cut).trim();
+}
+/* 没有 AI 时的本地抽取：只认原文里能直接看到的规格、品牌、品牌词典、日期 */
+function localImportItem(block){
+  const t = String((block && block.text) || '');
+  const dates = extractDates(t);
+  const exp = (dates.find(d => d.labeled === 'exp') || dates[0] || {}).date || '';
+  const sm = t.match(/(\d+(?:\.\d+)?)\s*(ml|毫升|g|克|kg|千克|l|升|片|粒|支|枚|包|袋|抽|对|瓶|罐)(?![a-z])/i);
+  const brand = KNOWN_BRANDS.find(b => inSource(t, b)) || '';
+  return {
+    name: withBrand(brand, guessNameFromText(t)),
+    brand,
+    spec: sm ? sm[1] + sm[2].toLowerCase() : '',
+    cat: guessCategory(t),
+    expiry: exp,
+    url: (block && block.url) || '',
+    src: t.slice(0, 300)
+  };
+}
+/* AI 抽出来的字段过闸门：原文没有的就不采用 */
+function makeImportItem(p, block){
+  const src = String((block && block.text) || '');
+  let name = cleanAiField(p && p.name, 30);
+  let brand = cleanAiField(p && p.brand, 12);
+  let spec = cleanAiField(p && p.spec, 14);
+  if(brand && !inSource(src, brand)) brand = '';
+  if(spec){                                   // 规格只认原文里的数字
+    const n = numOf(spec);
+    if(!n || !inSource(src, n)) spec = '';
+  }
+  // 名字：是原文子串、或与原文有足够字重叠才认；否则用原文摘录，避免 AI 自己造一个
+  if(name && !inSource(src, name) && overlap2(name, src) < 0.5) name = '';
+  if(!name) name = guessNameFromText(src);
+  name = withBrand(brand, name);
+  // 类目：原文短且有明确品类词时以关键词为准（AI 偶尔会归类给偏）
+  let cat = validCat((p && p.category) || 'other');
+  const g = guessCategory(src);
+  if(g !== 'other' && g !== cat && src.length <= 120) cat = g;
+  return {
+    name: name || '',
+    brand,
+    spec,
+    cat,
+    expiry: normAiDate(p && p.expiry),
+    url: (block && block.url) || '',
+    src: src.slice(0, 300)
+  };
+}
+
+const AI_PROMPT_TEXT = `你是商品信息抽取助手。用户会给你若干段「商品页的网页文字」或「产品介绍 / 分享文案」。严格按原文抽取，只输出一个 JSON 对象，不要输出其他文字：
+{"products":[{"src":1,"name":"产品名称(不含品牌,最多20字)","brand":"品牌名","spec":"规格/净含量,如 50ml、30g","expiry":"到期日期 YYYY-MM-DD","category":"类目 id"}]}
+规则：
+- src 表示这段信息来自第几段（从 1 开始）。同一件产品只出现一次；同一段里明显包含多件不同产品时，可以拆成多条（src 相同）。
+- name：产品名称，不要带品牌前缀，去掉「官方旗舰店 / 正品 / 包邮 / 限时 / 买一送一 / 秒杀 / 套装」等营销词，最多 20 字。
+- brand：品牌名，必须能在原文中找到相同字样；找不到就填空字符串，不要猜。
+- spec：规格或净含量，原文有才填，没有就空字符串。
+- expiry：只在原文给出明确到期日时填；若原文同时给出生产日期和保质期（如「生产日期 2025-01，保质期 3 年」）可以推算；两者都没有就空字符串，绝不臆造日期。
+- category：只能是 __CATS__ 里的 id，拿不准填 other。
+- 原文没写的信息一律空字符串。禁止编造。`;
+
+async function aiExtractText(blocks){
+  const cfg = aiCfg();
+  if(!cfg.on || !cfg.key) throw new Error('AI 未启用');
+  const payload = blocks.map((b, i) => `【第${i + 1}段】\n${b.text}`).join('\n\n').slice(0, 6000);
+  const models = ['deepseek-chat', 'deepseek-flash'];
+  let lastErr = null;
+  for(const model of models){
+    try{
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + String(cfg.key).trim() },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: aiPrompt(AI_PROMPT_TEXT) + '\n\n' + payload }],
+          response_format: { type: 'json_object' },
+          temperature: 0.1, stream: false, max_tokens: 1400
+        })
+      });
+      if(!res.ok){
+        const body = await res.text().catch(() => '');
+        const err = new Error('HTTP ' + res.status);
+        err.status = res.status; err.body = body.slice(0, 150);
+        throw err;
+      }
+      const data = await res.json();
+      const parsed = parseAiJson(pickAiContent(data));
+      if(!parsed || !Array.isArray(parsed.products)) throw new Error('返回内容无法解析');
+      return { model, products: parsed.products };
+    }catch(e){
+      if(e.status === 400 && model !== models[models.length - 1]){ lastErr = e; continue; }
+      throw e;
+    }
+  }
+  throw lastErr || new Error('AI 抽取失败');
+}
+
+/* 读网页正文：静态站点没法直连（跨域），借公开代理取一份文字；全都失败就只用粘贴的文字 */
+function htmlToText(html){
+  const h = String(html || '');
+  const one = re => { const m = h.match(re); return m ? m[1] : ''; };
+  const title = one(/<title[^>]*>([\s\S]{0,200}?)<\/title>/i);
+  const desc = one(/<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]{0,500}?)["']/i)
+    || one(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']{0,500}?)["']/i)
+    || one(/<meta[^>]+content=["']([^"']{0,500}?)["'][^>]+name=["']description["']/i);
+  const kw = one(/<meta[^>]+name=["']keywords["'][^>]+content=["']([\s\S]{0,300}?)["']/i);
+  return [title, desc, kw].map(x => String(x).replace(/\s+/g, ' ').trim()).filter(Boolean).join(' | ');
+}
+function cleanPageText(t){
+  return String(t || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]{0,80})\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/[#*`>|]+/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+/* 读网页正文：静态站点没法直连（跨域），借公开代理取一份文字；两个代理同时问，谁先拿到用谁，
+   总耗时控制在 5.5 秒内——抓不到就让用户直接手填，不能让人干等 */
+function fetchLinkText(url, ms){
+  const u = String(url || '').trim();
+  if(!u) return Promise.resolve('');
+  const budget = ms || 5500;
+  const one = (to, html) => new Promise(resolve => {
+    let done = false;
+    const fin = v => { if(!done){ done = true; resolve(v); } };
+    const ctl = new AbortController();
+    const timer = setTimeout(() => { try{ ctl.abort(); }catch(e){} fin(''); }, budget);
+    try{
+      fetch(to, { signal: ctl.signal, headers: { 'Accept': 'text/plain,text/html' } })
+        .then(r => r.ok ? r.text() : '')
+        .then(t => {
+          clearTimeout(timer);
+          const txt = t ? cleanPageText(html ? htmlToText(t) : t).slice(0, 1600) : '';
+          fin(txt.length > 60 ? txt : '');
+        })
+        .catch(() => { clearTimeout(timer); fin(''); });
+    }catch(e){ clearTimeout(timer); fin(''); }
+  });
+  return Promise.all([
+    one('https://r.jina.ai/' + u, false),
+    one('https://api.allorigins.win/raw?url=' + encodeURIComponent(u), true)
+  ]).then(list => list.filter(t => t && t.length > 60).sort((a, b) => b.length - a.length)[0] || '');
+}
+
+function openImport(preset){
+  IMP = { items: [], running: false, engine: 'local' };
+  const ta = $('#impText');
+  if(ta) ta.value = preset || '';
+  $('#impNote').textContent = '';
+  renderImport();
+  openSheet($('#sheetImport'));
+  if(preset){
+    setTimeout(() => { runImport(); }, 260);
+  }else{
+    setTimeout(() => { try{ ta.focus(); }catch(e){} }, 340);
+  }
+}
+function syncImpSave(){
+  const n = IMP.items.filter(i => String(i.name || '').trim()).length;
+  const b = $('#impSave');
+  if(!b) return;
+  /* 不用 disabled：禁用后点它毫无反应，用户会以为坏了；改成「变灰但能点」，点了会提示先填名字 */
+  b.disabled = false;
+  b.classList.toggle('dim', n === 0);
+  b.textContent = n ? `保存 ${n} 件到格子 🌟` : '保存到格子（先填名字）';
+}
+function renderImport(){
+  const box = $('#impResults');
+  if(!IMP.items.length){
+    box.innerHTML = `<div class="imp-empty"><span style="font-size:36px;display:block;margin-bottom:8px">🔗</span>粘贴内容后点「✨ 智能解析」<br>会读出名、品牌、规格和类目</div>`;
+  }else{
+    box.innerHTML = IMP.items.map((it, i) => `
+      <div class="imp-res">
+        <div class="ih">
+          <span class="k">第 ${i + 1} 件 · ${it.url ? '来自链接' : '来自文字'}</span>
+          <button class="rm" data-imp-rm="${i}">✕</button>
+        </div>
+        <input class="field" placeholder="产品名称（可手改）" maxlength="30" value="${esc(it.name)}" data-imp-name="${i}">
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <input class="field" placeholder="品牌" maxlength="12" value="${esc(it.brand || '')}" data-imp-brand="${i}" style="flex:1.6;font-size:12px;padding:7px 11px">
+          <input class="field" placeholder="规格" maxlength="14" value="${esc(it.spec || '')}" data-imp-spec="${i}" style="flex:1;font-size:12px;padding:7px 11px">
+        </div>
+        <div class="sr-cats">${allCats().map(c => `<button class="sr-cat ${it.cat === c.id ? 'on' : ''}" data-imp-cat="${i}" data-val="${c.id}">${c.emoji} ${c.name}</button>`).join('')}</div>
+        <div class="date-row">
+          <span class="lb">到期日</span>
+          <input class="field" type="date" readonly value="${esc(it.expiry || '')}" data-imp-date="${i}">
+        </div>
+        ${it.url ? `<div class="src">🔗 <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(shortUrl(it.url))}</a></div>` : ''}
+        ${it.expiry ? '' : `<div class="warn">这段内容里没有到期日，保存后可在详情里补（或直接点上面的日期选）</div>`}
+      </div>`).join('');
+  }
+  syncImpSave();
+}
+async function runImport(){
+  if(IMP.running) return;
+  const raw = String($('#impText').value || '').trim();
+  if(!raw){ toast('先粘贴点内容呀'); try{ $('#impText').focus(); }catch(e){} return; }
+  const blocks = splitImportBlocks(raw);
+  if(!blocks.length){ toast('没读到可解析的内容'); return; }
+
+  IMP.running = true;
+  IMP.items = [];
+  $('#impResults').innerHTML = '';
+  $('#impGo').disabled = true;
+  syncImpSave();
+  const go = $('#impGo'), note = $('#impNote');
+  go.textContent = '正在解析…';
+  const cfg = aiCfg();
+  const aiOn = !!(cfg.on && cfg.key);
+
+  /* 1) 有链接就先尽力抓网页正文（多个链接同时抓，最多等 5.5 秒），抓不到不阻塞，只用粘贴的文字 */
+  const urlBlocks = blocks.filter(b => b.url);
+  if(urlBlocks.length){
+    note.textContent = urlBlocks.length > 1 ? `正在读取 ${urlBlocks.length} 个网页…` : '正在读取网页…';
+    const texts = await Promise.all(urlBlocks.map(b => fetchLinkText(b.url)));
+    texts.forEach((txt, i) => {
+      if(txt && txt.length > 60){
+        urlBlocks[i].text = (urlBlocks[i].text + '\n' + txt).slice(0, 2200);
+        urlBlocks[i].got = true;
+      }
+    });
+  }
+
+  /* 2) 抽取：AI 优先，失败或未开启则本地规则 */
+  let items = [], engine = 'local', errMsg = '';
+  if(aiOn){
+    note.textContent = 'AI 正在读这些内容…';
+    try{
+      const r = await aiExtractText(blocks);
+      items = r.products.map(p => {
+        const k = Math.max(0, Math.min(blocks.length - 1, (Number(p && p.src) || 1) - 1));
+        return makeImportItem(p, blocks[k]);
+      });
+      engine = 'ai';
+    }catch(e){
+      console.warn('ai extract fail', e);
+      errMsg = aiErrText(e);
+    }
+  }
+  if(!items.length) items = blocks.map(b => localImportItem(b));
+
+  /* 3) 同一段抽出的完全同名同规格去重 */
+  const seen = new Set();
+  IMP.items = items.filter(i => {
+    if(!String(i.name || '').trim()) return false;
+    const key = normKey(i.name) + '|' + normKey(i.spec);
+    if(seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  if(!IMP.items.length){
+    // 一段完全读不出名字的文字，也给出空白卡片让用户手填
+    IMP.items = blocks.map(b => ({ name: '', brand: '', spec: '', cat: guessCategory(b.text), expiry: '', url: b.url || '', src: '' }));
+  }
+  IMP.engine = engine;
+  IMP.running = false;
+  go.disabled = false;
+  go.textContent = '✨ 重新解析';
+
+  const gotN = urlBlocks.filter(b => b.got).length;
+  let tip = '';
+  if(errMsg){
+    tip = errMsg + '，已按原文规则抽取';
+  }else if(engine === 'ai'){
+    tip = `✨ AI 解析完成${gotN ? `（读了 ${gotN} 个网页）` : ''}`;
+  }else{
+    tip = '按原文规则抽取（未开启 AI）';
+  }
+  if(urlBlocks.length && !gotN) tip += '；网页没读到，只用了你粘贴的文字';
+  note.textContent = tip;
+  renderImport();
+  if(!IMP.items.some(i => String(i.name || '').trim())){
+    IMP.needName = true;
+    note.textContent = (urlBlocks.length && !gotN)
+      ? '这个链接读不到正文（淘宝/京东等有防抓取）：把商品页文字或分享文案一起粘进来，或者直接手填名字'
+      : '没从这段内容里认出产品名，手动填一下就能存';
+  }else{
+    IMP.needName = false;
+  }
+}
+function saveImport(){
+  const valid = IMP.items.filter(i => String(i.name || '').trim());
+  if(!valid.length){ toast('先给产品填个名字呀'); return; }
+  valid.forEach(it => {
+    store.items.push({
+      id: newId(),
+      name: it.name.trim().slice(0, 30),
+      category: validCat(it.cat),
+      mode: 'fixed',
+      expiryDate: it.expiry || '',
+      openDate: '', paoMonths: null,
+      brand: String(it.brand || '').trim(),
+      spec: String(it.spec || '').trim(),
+      place: '', note: '',
+      srcUrl: it.url || '',
+      photo: null, photoFull: null, photos: [],
+      remaining: 100, status: 'active',
+      createdAt: new Date().toISOString(), usedAt: null
+    });
+  });
+  if(save()){
+    closeSheets();
+    renderAll();
+    toast(`导入 ${valid.length} 件 ✨`);
+  }
+}
+
+/* ---------- 从系统「分享」菜单进入 ---------- */
+function bootShare(){
+  let sp = null;
+  try{ sp = new URLSearchParams(location.search); }catch(e){ return; }
+  if(!sp) return;
+  const has = sp.has('text') || sp.has('url') || sp.has('title') || location.pathname.indexOf('share-target') > -1;
+  if(!has) return;
+  const content = [sp.get('title'), sp.get('text'), sp.get('url')]
+    .map(s => String(s || '').trim()).filter(Boolean).join('\n').trim();
+  // 清掉分享参数（保留 sharecode，否则会丢分享凭证）
+  const keep = sp.get('sharecode');
+  try{ history.replaceState({}, '', './' + (keep ? '?sharecode=' + encodeURIComponent(keep) : '')); }catch(e){}
+  if(content) setTimeout(() => openImport(content), 420);
+}
+
+/* ---------- 导入面板事件 ---------- */
+async function readClipboard(){
+  try{
+    const t = await navigator.clipboard.readText();
+    if(!t || !t.trim()){ toast('剪贴板里没有文字'); return; }
+    $('#impText').value = t.trim();
+    toast('已粘贴剪贴板内容');
+  }catch(e){
+    toast('浏览器没让读剪贴板，长按输入框手动粘贴吧');
+    try{ $('#impText').focus(); }catch(err){}
+  }
+}
+document.addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-imp]');
+  if(btn){
+    const a = btn.dataset.imp;
+    if(a === 'clip') readClipboard();
+    else if(a === 'clear'){
+      $('#impText').value = '';
+      IMP.items = [];
+      $('#impNote').textContent = '';
+      renderImport();
+    }else if(a === 'parse') runImport();
+    return;
+  }
+  const rm = ev.target.closest('[data-imp-rm]');
+  if(rm){
+    IMP.items.splice(Number(rm.dataset.impRm), 1);
+    renderImport();
+    return;
+  }
+  const cat = ev.target.closest('[data-imp-cat]');
+  if(cat){
+    const i = Number(cat.dataset.impCat);
+    if(IMP.items[i]){
+      IMP.items[i].cat = cat.dataset.val;
+      cat.parentElement.querySelectorAll('.sr-cat').forEach(b => b.classList.toggle('on', b === cat));
+    }
+    return;
+  }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if(t.dataset.impName !== undefined){
+    const it = IMP.items[Number(t.dataset.impName)];
+    if(it) it.name = t.value;
+    /* 手填好了就把「请手填」的提示收掉，别一直挂着 */
+    if(IMP.needName && IMP.items.some(i => String(i.name || '').trim())){
+      IMP.needName = false;
+      const note = $('#impNote');
+      if(note) note.textContent = '已填好，点下面「保存到格子」就行';
+    }
+    syncImpSave();
+  }
+  else if(t.dataset.impBrand !== undefined){ const it = IMP.items[Number(t.dataset.impBrand)]; if(it) it.brand = t.value; }
+  else if(t.dataset.impSpec !== undefined){ const it = IMP.items[Number(t.dataset.impSpec)]; if(it) it.spec = t.value; }
+});
+document.addEventListener('change', ev => {
+  const d = ev.target.closest('[data-imp-date]');
+  if(d){
+    const it = IMP.items[Number(d.dataset.impDate)];
+    if(it) it.expiry = d.value;
+  }
+});
+
+/* ---------- 主题切换 ---------- */
+const THEME_KEY = 'gezipu.theme';
+const THEMES = { kstyle: '白色韩系', jelly: '果冻可爱', game: '电玩霓虹' };
+function applyTheme(t){
+  if(!THEMES[t]) t = 'jelly';
+  document.body.dataset.theme = t;
+  try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
+  $$('[data-ck]').forEach(el => { el.textContent = el.dataset.ck === t ? '✓' : ''; });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.content = t === 'game' ? '#0D1224' : t === 'kstyle' ? '#FFFFFF' : '#FFF8F3';
+}
+
+/* ---------- 启动 ---------- */
+(function init(){
+  load();
+  applyTheme((()=>{ try{ return localStorage.getItem(THEME_KEY) }catch(e){ return null } })() || 'jelly');
+  applyCatColors();
+  buildChips();
+  renderAll();
+  /* 照片存在 IndexedDB 大容量库里：启动后异步还原，到位后重画一次 */
+  hydrate(store.items).then(() => { renderAll(); }).catch(() => {});
+  /* 申请持久化存储：告诉浏览器这份数据别自动清理 */
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+  // 首次使用，提示可以放点什么；数据意外丢失则主动提供恢复
+  if(!store.items.length){
+    const bk = backupInfo();
+    if(bk && bk.n > 0){
+      setTimeout(() => restoreBackup(), 500);
+    }else{
+      setTimeout(()=>{ if(!store.items.length) toast('点下面的 ＋ 号，放第一件进去吧'); }, 1200);
+    }
+  }
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    });
+  }
+  /* 装成原生 App 时：安卓返回键先关弹层，没弹层再退出 */
+  try{
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if(capApp && capApp.addListener){
+      capApp.addListener('backButton', () => {
+        const dp = document.querySelector('#dpMask.show');
+        if(dp){ closeDp(); return; }
+        const dl = document.querySelector('#dlgMask.show');
+        if(dl){ closeDialog(); return; }
+        const sh = document.querySelector('.sheet.show');
+        if(sh){ closeSheets(); return; }
+        if(capApp.exitApp) capApp.exitApp();
+      });
+    }
+  }catch(e){}
+  bootShare();
+  /* 软键盘弹出时，把底部面板整体抬到键盘上方——否则「保存」按钮被键盘挡住，看着像点不动 */
+  (function kbLift(){
+    const vv = window.visualViewport;
+    if(!vv) return;
+    let raf = 0;
+    const apply = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      document.documentElement.style.setProperty('--kb', (kb > 60 ? kb : 0) + 'px');
+    };
+    const on = () => { if(!raf) raf = requestAnimationFrame(() => { raf = 0; apply(); }); };
+    try{ vv.addEventListener('resize', on); vv.addEventListener('scroll', on); }catch(e){}
+    window.addEventListener('orientationchange', () => setTimeout(apply, 260));
+    apply();
+  })();
+})();
+</script>
+</body>
+</html>

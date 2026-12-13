@@ -1,0 +1,13 @@
+{
+  "appId": "com.gezipu.app",
+  "appName": "格子巫",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FFF8F3"
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#FFF8F3"
+  }
+}

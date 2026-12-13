@@ -21,7 +21,7 @@
 ## 装到手机上
 
 **方式一：直接装 APK（最省事）**
-到本仓库的 **Releases** 下载 `格子巫-Android-v2.1.apk`，安卓手机允许「安装未知来源应用」后点开即可。
+到 [Releases](https://github.com/KellyHeongoing/gezipu/releases/tag/v2.1) 下载 `gezipu-android-v2.1.apk`（v2.1，已签名，约 3.1 MB），安卓手机允许「安装未知来源应用」后点开即可；覆盖安装不会丢数据。
 
 **方式二：用网页版（PWA）**
 把仓库里 `index.html` + `manifest.json` + `sw.js` + `icons/` 部署到任意静态托管，用手机浏览器打开 → 「添加到主屏幕」。
